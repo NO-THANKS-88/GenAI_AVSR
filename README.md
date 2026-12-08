@@ -3,6 +3,7 @@
 把 *Bootstrapping Audiovisual Speech Recognition in Zero-AV-Resource Scenarios with Synthetic Visual Data*
 （Buitrago & Hernando, 2026）的方法，從加泰隆尼亞語搬到**臺灣原住民族語：鄒語**。
 鄒語沒有任何「影像＋語音」的配對資料，我們用 Wav2Lip 從鄒語錄音生成說話影片，再微調 AV-HuBERT。
+在完整復現之後，我們提出並驗證三項改進：**加噪音訓練**、**同步品質篩選**、**時間對齊修正**，並以擴散模型 Sonic 生成的影片做跨生成器測試。
 
 - 上游程式：[SynthAVSR](https://github.com/Pol-Buitrago/SynthAVSR)、[Wav2Lip](https://github.com/Rudrabha/Wav2Lip)、AV-HuBERT（版本見 `env/upstream_commits.txt`）
 - 本 repo 只放我們自己寫的程式、實驗設定與結果；語料、音檔、影片、模型權重不在版控內
@@ -21,6 +22,11 @@
 | 7 | `scripts/avhubert/make_noise.py` | 由兩組**不重疊說話者**的鄒語錄音混出 babble 噪音（訓練用／測試用各一套） |
 | 8 | `scripts/avhubert/run_eval.py` | 官方 `infer_s2s.py` 解碼，乾淨與 10/5/0/−5 dB babble 噪音下的 WER |
 | 9 | `scripts/avhubert/analyze_errors.py`、`plot_curves.py` | 錯誤類型拆解（替換/刪除/插入、CER）與作圖 |
+| 10 | `scripts/wav2lip/score_sync.py`、`inspect_sync.py` | 以 SyncNet 計算每支合成影片的 LSE-C／LSE-D 與音畫位移 |
+| 11 | `scripts/avhubert/make_filtered.py` | 改進二：每位說話者內篩掉同步分數最低的 20%，並產生相同時數的隨機對照組 |
+| 12 | `scripts/sonic/batch_sonic.py`、`scripts/avhubert/prep_sonic.py` | 以 Sonic（擴散模型）重新生成測試集影片，逐格偵測人臉裁出嘴部 |
+| 13 | `scripts/avhubert/shift_roi.py`、`realign_train.py` | 測試時挪動嘴部影片的時間；改進三：訓練資料延後 3 格修正時間對齊 |
+| — | `scripts/tools/` | 模型瘦身、備份、路徑修正與還原說明 |
 
 每組實驗實際使用的完整設定在 `configs/`。
 
@@ -67,20 +73,63 @@ AV 減 A 的 WER（負數代表影像有幫助）：
 5. **加噪音訓練幾乎不犧牲乾淨條件**：AV 乾淨 WER 39.40 → 39.28，A 36.58 → 37.96。
 6. **對未聽過說話者的泛化**：早期一版切分有 1.2%（166 句）測試／驗證說話者的強制對齊片段混入訓練集。修正後各模型乾淨 WER 變化都在 ±2 個百分點內（測試句子也略有不同），結論不變。
 
+## 改進二：同步品質篩選沒有幫助
+
+SyncNet 分數與人臉照片強烈相關（各照片平均 LSE-C 2.9～6.6），因此在每位說話者內各自篩選。篩選組與隨機對照組皆為 21.9 小時，各訓練兩次（不同隨機種子），表中為平均 WER（%，加噪音訓練的 AV 模型、Wav2Lip 測試）：
+
+| 條件 | 篩選組 | 隨機對照組 | 差距 |
+|---|---|---|---|
+| 乾淨 | 49.2 | 47.0 | +2.2 |
+| 10 dB | 54.6 | 52.8 | +1.8 |
+| 5 dB | 57.0 | 55.9 | +1.1 |
+| 0 dB | 61.4 | 61.4 | 0.0 |
+| −5 dB | 67.9 | 67.9 | 0.0 |
+
+同組兩次訓練在乾淨條件只差 0.2，篩選在乾淨與輕度噪音下穩定略差、重度噪音下無差異。低分影片偏向長句，篩選可能主要改變了句長分布。兩組都比完整 30h 差 8～10 個百分點：**資料量的影響遠大於品質**。
+
+![篩選實驗](results/eval/wer_vs_snr_filter.png)
+
+## 跨生成器測試與改進三：時間對齊修正
+
+以 Sonic 重新生成測試集（同樣的人臉與音檔），AV 仍一律優於 A，但強噪音下影像的效益幾乎減半（加噪音訓練 AV 在 −5 dB：Wav2Lip 測試 60.7%、Sonic 測試 84.3%）。
+
+SyncNet 顯示 99% 的 Wav2Lip 影片最佳位移為 −3 或 −2 格：**Wav2Lip 的嘴型系統性地比聲音早約 2.5 格（約 100 ms）**，模型在訓練時學到了這個時間差。加噪音訓練的 30h AV 模型在 Sonic 測試上的 WER（%）：
+
+| 設定 | 乾淨 | 10 dB | 5 dB | 0 dB | −5 dB | 純讀唇 |
+|---|---|---|---|---|---|---|
+| Sonic 挪 −2 格 | 37.9 | 47.2 | 66.8 | 87.9 | 90.4 | 84.1 |
+| Sonic 原始 | 37.7 | 45.8 | 56.2 | 73.3 | 84.3 | 84.2 |
+| Sonic 挪 +2 格 | 37.7 | 43.8 | 50.0 | 58.8 | 70.8 | 85.0 |
+| Sonic 挪 +3 格 | 37.6 | 43.6 | 48.5 | 59.7 | 72.6 | 84.4 |
+| **對齊修正模型**，Sonic 原始 | **36.3** | **43.6** | 51.6 | 61.6 | 73.2 | 83.3 |
+| 參考：原模型，Wav2Lip 測試 | 39.3 | 44.2 | 47.3 | 53.9 | 60.7 | 81.2 |
+
+- 讓 Sonic 嘴型提早 2～3 格，強噪音 WER 大幅下降；反方向則大幅變差。純讀唇完全不受影響：**時間差只影響影音融合**。
+- 將 Wav2Lip 訓練資料延後 3 格重訓（`train_30hal`），Sonic 測試在 0 dB／−5 dB 降低 11.7／11.1 個百分點，−5 dB 與 Wav2Lip 測試的落差從 23.5 縮小到 11.1。
+- 原本 Wav2Lip 測試集（同樣修正）上的表現不變（36.9／42.8／47.2／51.4／62.1），乾淨條件 AV 略差於 A 的情形也消失。
+- **真實影片的音畫是同步的，建議用 `train_30hal_AV_noisy` 模型測試。**
+
+![對齊修正：Sonic 測試](results/eval/wer_vs_snr_align_sonic.png)
+
+評估時噪音片段隨機抽取，同一模型重測約有 ±1.5 個百分點的差異。
+
 ## 限制
 
-- 測試影片也是合成的，尚未在真實鄒語說話影片上驗證（真實影片測試集製作中）。
+- 測試影片仍是合成的（Wav2Lip 與 Sonic），尚未在真實鄒語說話影片上驗證（真實影片測試集製作中）。
 - 每位說話者只對應一張靜態人臉照片，頭部不會動，嘴部解析度有限。
 - 訓練 loss 在 10h 有明顯過擬合（驗證 loss 停在約 3，訓練 loss 降到 0.15）。
 - 加噪音訓練與測試都用鄒語 babble（說話者不重疊），未測試其他噪音類型。
+- 除篩選實驗外，各組只訓練一次。
 
 ## 環境
 
 - RTX 4090、Python 3.8、PyTorch 2.4.1+cu121、fairseq（SynthAVSR 子模組版本）
 - `env/avhubert_env.yml` 已修正原 repo 環境檔的問題：移除 PyPI 不存在的 fairseq 版本、pip 固定 24.0、numpy 改 1.23.5、ffmpeg 與 dlib（CPU 版）改由 conda-forge 另外安裝
-- Wav2Lip 另建環境（Python 3.8、librosa 0.9.2）
+- Wav2Lip 另建環境（Python 3.8、librosa 0.9.2）；SyncNet 使用 [syncnet_python](https://github.com/joonson/syncnet_python)
+- Sonic 另建環境（Python 3.10、PyTorch 2.2.1，另裝 `opencv-python-headless<4.11`、`numpy<2`、ffmpeg），每張 GPU 約需 17 GB
 
 ## 授權與引用
 
 - FFHQ 人臉照片：CC BY-NC-SA 4.0（Karras et al., 2019）
 - Wav2Lip（Prajwal et al., 2020）、AV-HuBERT（Shi et al., 2022）、SynthAVSR（Buitrago & Hernando, 2026）
+- Sonic（Ji et al., 2025，CC BY-NC-SA 4.0）、SyncNet（Chung & Zisserman, 2016）
