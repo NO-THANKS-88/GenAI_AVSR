@@ -31,13 +31,24 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # ======================== 設定區（只要改這裡） ========================
 EXP_ROOT = "~/GAN/exp"
 DATA_ROOT = "~/GAN/data/tsou/avhubert"
+TEST_SET = "sonic"                        # 測試影片："wav2lip"（原本的）或 "sonic"（擴散模型生成，讀 DATA_ROOT + "_sonic"）
+                                            # 不同測試集的結果分開存（decode_sonic/、results_sonic.tsv），不會互相覆蓋
 SYNTH_AUDIO = "~/GAN/data/tsou/synth/audio"
 EXPERIMENTS = ["train_10h_A", "train_10h_AV", "train_30h_A", "train_30h_AV",
-               "train_30h_A_noisy", "train_30h_AV_noisy"]          # 還沒訓練完的會自動跳過
-PLOT_EXPERIMENTS = ["train_30h_A", "train_30h_AV", "train_30h_A_noisy", "train_30h_AV_noisy"]
+               "train_30h_A_noisy", "train_30h_AV_noisy",
+               "train_30hsync_AV_noisy", "train_30hrand_AV_noisy",
+               "train_30hsync_AV_noisy_s2", "train_30hrand_AV_noisy_s2",
+               "train_30hal_AV_noisy"]  # 還沒訓練完的會自動跳過；跑過的條件也會跳過
+#EXPERIMENTS = ["train_30h_AV_noisy","train_30hal_AV_noisy"]
+PLOT_EXPERIMENTS = ["train_30h_A_noisy", "train_30h_AV_noisy", "train_30hal_AV_noisy"]
+#PLOT_EXPERIMENTS = ["train_30h_A", "train_30h_AV", "train_30h_A_noisy", "train_30h_AV_noisy"]
+# 看篩選實驗時改成：["train_30h_AV_noisy", "train_30hsync_AV_noisy", "train_30hrand_AV_noisy"]
+# （只列基本名稱；有 _s2 等重跑結果時會自動畫成平均值＋最小～最大誤差棒）
+#PLOT_NAME = "wer_vs_snr.png"                # 看篩選實驗時可改成 "wer_vs_snr_filter.png"，不會蓋掉主圖
+PLOT_NAME = "wer_vs_snr_align.png"
 NOISE_DIR = "~/GAN/exp/noise/test_babble"   # make_noise.py 產生的「測試用」噪音（和訓練用噪音不同說話者）
 SNRS = [None, 10, 5, 0, -5]        # None = 乾淨；其他是訊噪比（dB），越小越吵
-GPU = 8
+GPU = 9
 BEAM = 20                          # 官方預設 50；20 快很多，結果差異通常很小
 OUT_DIR = "~/GAN/exp/eval"      # 換了測試噪音，所以放新資料夾，基準模型也要重測
 # =====================================================================
@@ -64,10 +75,19 @@ def read_wer(res_dir):
     return float(m.group(1)) if m else None
 
 
+def tagged(name):
+    """wav2lip 維持原檔名；其他測試集加上後綴，例如 results_sonic.tsv"""
+    if TEST_SET == "wav2lip":
+        return name
+    stem, ext = os.path.splitext(name)
+    return f"{stem}_{TEST_SET}{ext}"
+
+
 def decode(exp, mods, snr, noise_dir, out_dir):
     size = exp.split("_")[1]
     tag = "clean" if snr is None else f"snr{snr}"
-    res = f"{out_dir}/decode/{exp}/{'+'.join(mods)}/{tag}"
+    sub = "decode" if TEST_SET == "wav2lip" else f"decode_{TEST_SET}"
+    res = f"{out_dir}/{sub}/{exp}/{'+'.join(mods)}/{tag}"
     wer = read_wer(res)
     if wer is not None:
         return wer
@@ -75,7 +95,8 @@ def decode(exp, mods, snr, noise_dir, out_dir):
     if not os.path.isfile(ckpt):
         print(f"  找不到 {ckpt}，跳過")
         return None
-    data = x(f"{DATA_ROOT}/train_{size}")
+    root = DATA_ROOT if TEST_SET == "wav2lip" else f"{DATA_ROOT}_{TEST_SET}"
+    data = x(f"{root}/train_{size}")
     cmd = [sys.executable, "-B", f"{HERE}/infer_s2s.py", "--config-dir", f"{HERE}/conf",
            "--config-name", "s2s_decode.yaml", "dataset.gen_subset=test",
            f"common_eval.path={ckpt}", f"common_eval.results_path={res}",
@@ -108,18 +129,31 @@ def plot(results, out_dir):
         v = p[1] + (" +noise" if len(p) > 3 else "")
         if v not in variants:
             variants.append(v)
-    for exp in PLOT_EXPERIMENTS:
+    import re
+    for exp in PLOT_EXPERIMENTS:          # 只列「基本名稱」；同名的 _s2、_s3… 會自動合併成平均值
         p = exp.split("_")
         size, mod = p[1], p[2]
         variant = size + (" +noise" if len(p) > 3 else "")
         mods = "audio" if mod == "A" else "audio+video"
-        ys = [results.get((exp, mods, "clean" if s is None else f"snr{s}")) for s in SNRS]
-        pts = [(i, y) for i, y in enumerate(ys) if y is not None]
+        runs = sorted({k[0] for k in results if k[0] == exp or re.fullmatch(re.escape(exp) + r"_s\d+", k[0])})
+        pts, lows, highs = [], [], []
+        for i, s_ in enumerate(SNRS):
+            vals = [results.get((r, mods, "clean" if s_ is None else f"snr{s_}")) for r in runs]
+            vals = [v for v in vals if v is not None]
+            if vals:
+                m = sum(vals) / len(vals)
+                pts.append((i, m))
+                lows.append(m - min(vals))
+                highs.append(max(vals) - m)
         if not pts:
             continue
-        name = f"{variant} · {mod}"
-        ax.plot(*zip(*pts), color=COLOR[mod], linestyle=DASH_POOL[variants.index(variant) % 4], linewidth=2,
+        name = f"{variant} · {mod}" + (f" (n={len(runs)})" if len(runs) > 1 else "")
+        ls = DASH_POOL[variants.index(variant) % 4]
+        ax.plot(*zip(*pts), color=COLOR[mod], linestyle=ls, linewidth=2,
                 marker="o", markersize=5, markeredgecolor=SURFACE, markeredgewidth=1, label=name)
+        if len(runs) > 1:                 # 細線誤差棒：各次結果的最小～最大值
+            ax.errorbar([q[0] for q in pts], [q[1] for q in pts], yerr=[lows, highs], fmt="none",
+                        ecolor=COLOR[mod], elinewidth=1, capsize=3, alpha=0.8)
         ends.append((pts[-1][0], pts[-1][1], name, COLOR[mod]))
     lo, hi = ax.get_ylim()
     gap, prev = (hi - lo) * 0.07, None
@@ -141,7 +175,7 @@ def plot(results, out_dir):
     ax.spines["bottom"].set_color(GRID)
     ax.legend(loc="upper left", frameon=False, fontsize=8.5, labelcolor=INK)
     fig.tight_layout(rect=(0, 0, 0.88, 1))
-    fig.savefig(f"{out_dir}/wer_vs_snr.png", dpi=200, facecolor=SURFACE)
+    fig.savefig(f"{out_dir}/{tagged(PLOT_NAME)}", dpi=200, facecolor=SURFACE)
 
 
 def main():
@@ -167,12 +201,12 @@ def main():
         results[(exp, "+".join(mods), tag)] = wer
         print("—" if wer is None else f"WER {wer:.2f}%")
 
-    with open(f"{out_dir}/results.tsv", "w") as f:
+    with open(f"{out_dir}/{tagged('results.tsv')}", "w") as f:
         f.write("experiment\tmodality\tcondition\tWER\n")
         for (exp, mods, tag), wer in results.items():
             f.write(f"{exp}\t{mods}\t{tag}\t{'' if wer is None else f'{wer:.2f}'}\n")
     plot(results, out_dir)
-    print(f"\n結果表：{out_dir}/results.tsv\n圖：{out_dir}/wer_vs_snr.png")
+    print(f"\n結果表：{out_dir}/{tagged('results.tsv')}\n圖：{out_dir}/{tagged(PLOT_NAME)}")
 
 
 if __name__ == "__main__":

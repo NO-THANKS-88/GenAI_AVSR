@@ -17,6 +17,7 @@ import jiwer
 
 # ======================== 設定區（只要改這裡） ========================
 EVAL_DIR = "~/GAN/exp/eval"
+DECODE = "decode_sonic"           # Sonic 測試集改成 "decode_sonic"
 SHOW_EXAMPLES = 2           # 每個條件印出幾句最糟的例子（0 = 不印）
 # =====================================================================
 
@@ -34,9 +35,9 @@ def repeats(text):
 
 def main():
     root = os.path.expanduser(EVAL_DIR)
-    files = sorted(glob.glob(f"{root}/decode/*/*/*/hypo-*.json"))
+    files = sorted(glob.glob(f"{root}/{DECODE}/*/*/*/hypo-*.json"))
     if not files:
-        raise SystemExit(f"在 {root}/decode 找不到 hypo-*.json")
+        raise SystemExit(f"在 {root}/{DECODE} 找不到 hypo-*.json")
     rows = []
     for fn in files:
         exp, mods, cond = fn.split(os.sep)[-4:-1]
@@ -58,7 +59,7 @@ def main():
 
     order = {"clean": 0, "snr10": 1, "snr5": 2, "snr0": 3, "snr-5": 4}
     rows.sort(key=lambda r: (r["exp"], r["mods"], order.get(r["cond"], 9)))
-    out = f"{root}/error_breakdown.tsv"
+    out = f"{root}/error_breakdown{DECODE[len('decode'):]}.tsv"
     keys = ["wer", "sub", "dele", "ins", "cer", "len_ratio", "rep"]
     with open(out, "w") as f:
         f.write("experiment\tmodality\tcondition\tWER\tsub%\tdel%\tins%\tCER\thyp/ref長度比\t重複幻覺%\n")

@@ -1,0 +1,7 @@
+experiment	modality	condition	WER
+train_30h_AV_noisy	audio+video	clean	37.87
+train_30h_AV_noisy	audio+video	snr10	47.18
+train_30h_AV_noisy	audio+video	snr5	66.82
+train_30h_AV_noisy	audio+video	snr0	87.90
+train_30h_AV_noisy	audio+video	snr-5	90.36
+train_30h_AV_noisy	video	clean	84.11
