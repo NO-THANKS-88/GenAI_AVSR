@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Score v4 predictions symmetrically with formosan_core.post_tn and compare against baselines."""
+"""Score v4/v4.1 predictions symmetrically with formosan_core.post_tn and compare 30hal vs v4 vs model."""
 
+import argparse
 import json
 import os
 from collections import defaultdict
 from formosan_core import post_tn
 
-PRED_PATH = "/workspace/exp_v4/results/v4_predictions.jsonl"
-OUT_SUMMARY = "/workspace/exp_v4/results/v4_summary.tsv"
 KLOKAH_BASE_TSV = "/workspace/klokah_eval/results/klokah_summary.tsv"
 YT_BASE_TSV = "/workspace/youtube_eval/results/ablation_summary.tsv"
+V4_BASE_TSV = "/workspace/exp_v4/results/v4_summary.tsv"
 
 
 def edit_ops(ref_seq, hyp_seq):
@@ -74,7 +74,13 @@ def load_tsv_dict(path):
 
 
 def main():
-    with open(PRED_PATH, encoding="utf-8") as f:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--pred", default="/workspace/exp_v4/results/v4_1_predictions.jsonl")
+    parser.add_argument("--out-summary", default="/workspace/exp_v4/results/v4_1_summary.tsv")
+    parser.add_argument("--model-name", default="train_30hal_v4_1_AV_noisy.pt")
+    args = parser.parse_args()
+
+    with open(args.pred, encoding="utf-8") as f:
         preds = [json.loads(l) for l in f if l.strip()]
 
     groups = defaultdict(list)
@@ -83,6 +89,7 @@ def main():
 
     klokah_base = load_tsv_dict(KLOKAH_BASE_TSV)
     yt_base = load_tsv_dict(YT_BASE_TSV)
+    v4_base = load_tsv_dict(V4_BASE_TSV)
 
     ds_order = ["klokah_raw", "klokah_norm", "orig_raw", "orig_norm", "synth_wav2lip"]
     snr_order = ["clean", "snr10", "snr5", "snr0", "snr-5"]
@@ -92,12 +99,12 @@ def main():
     ]
 
     for ds in ds_order:
-        print(f"\n==================== {ds} ====================")
-        print(f"{'Mode':4} {'SNR':6} | {'v4 WER':>8} {'v4 CER':>8} | {'Left(F)':>7} {'Right(M)':>8} | {'30hal Base WER':>14} | {'S/D/I/N'}")
-        print("-" * 92)
+        print(f"\n==================== {ds} ({args.model_name}) ====================")
+        print(f"{'Mode':4} {'SNR':6} | {'Cur WER':>8} {'Cur CER':>8} | {'Left(F)':>7} {'Right(M)':>8} | {'v4 WER':>8} | {'30hal Base':>10} | {'S/D/I/N'}")
+        print("-" * 102)
         for mode in ["av", "v"]:
             for snr in (["clean"] if mode == "v" else snr_order):
-                rows = groups.get((ds, "train_30hal_v4_AV_noisy.pt", mode, snr), [])
+                rows = groups.get((ds, args.model_name, mode, snr), [])
                 if not rows:
                     continue
                 wer, cer, ws, wd, wi, wn = calc_metrics(rows)
@@ -110,19 +117,21 @@ def main():
                 r_str = f"{wer_R:7.2f}%" if wer_R >= 0 else "     N/A"
 
                 base_row = klokah_base.get((ds, "train_30hal_AV_noisy.pt", mode, snr)) or yt_base.get((ds, "train_30hal_AV_noisy.pt", mode, snr))
-                base_str = f"{float(base_row['wer_all']):6.2f}%" if base_row else "           N/A"
+                base_str = f"{float(base_row['wer_all']):6.2f}%" if base_row else "       N/A"
+                v4_row = v4_base.get((ds, "train_30hal_v4_AV_noisy.pt", mode, snr))
+                v4_str = f"{float(v4_row['wer_all']):6.2f}%" if v4_row else "     N/A"
 
                 tsv_lines.append(
-                    f"{ds}\ttrain_30hal_v4_AV_noisy.pt\t{mode}\t{snr}\t{wer:.2f}\t{cer:.2f}\t{wer_nd:.2f}\t{cer_nd:.2f}\t"
+                    f"{ds}\t{args.model_name}\t{mode}\t{snr}\t{wer:.2f}\t{cer:.2f}\t{wer_nd:.2f}\t{cer_nd:.2f}\t"
                     f"{wer_L:.2f}\t{wer_R:.2f}\t{ws}\t{wd}\t{wi}\t{wn}"
                 )
                 print(
-                    f"{mode:4} {snr:6} | {wer:7.2f}% {cer:7.2f}% | {l_str} {r_str} | {base_str:>14} | {ws}/{wd}/{wi}/{wn}"
+                    f"{mode:4} {snr:6} | {wer:7.2f}% {cer:7.2f}% | {l_str} {r_str} | {v4_str:>8} | {base_str:>10} | {ws}/{wd}/{wi}/{wn}"
                 )
 
-    with open(OUT_SUMMARY, "w", encoding="utf-8") as f:
+    with open(args.out_summary, "w", encoding="utf-8") as f:
         f.write("\n".join(tsv_lines) + "\n")
-    print(f"\nSaved {OUT_SUMMARY}")
+    print(f"\nSaved {args.out_summary}")
 
 
 if __name__ == "__main__":

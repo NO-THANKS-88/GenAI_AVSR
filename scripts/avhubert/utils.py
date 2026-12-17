@@ -36,6 +36,7 @@ def shift_video_frames(frames: np.ndarray, shift: int) -> np.ndarray:
     """Temporally shift video frames by `shift` frames with edge padding, preserving length.
 
     shift > 0 delays video (repeats first frame at start); shift < 0 advances video.
+    Note: sign is opposite to `shift_roi.py` (`shift_video_frames(f, +k) == shift_roi.py(k=-k)`).
     """
     if shift == 0 or len(frames) == 0:
         return frames
@@ -107,7 +108,7 @@ class VisualDomainRandomization(object):
 
 def spec_augment_fbank(
     feats: np.ndarray,
-    freq_mask_max: int = 8,
+    freq_mask_max: int = 4,
     time_mask_max: int = 20,
     num_freq_masks: int = 2,
     num_time_masks: int = 2,

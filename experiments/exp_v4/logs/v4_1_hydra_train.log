@@ -1,0 +1,431 @@
+[2026-12-17 05:53:18,682][fairseq_cli.train][INFO] - {'_name': None, 'common': {'_name': None, 'no_progress_bar': False, 'log_interval': 50, 'log_format': 'json', 'log_file': None, 'aim_repo': None, 'aim_run_hash': None, 'tensorboard_logdir': None, 'wandb_project': None, 'azureml_logging': False, 'seed': 1337, 'cpu': False, 'tpu': False, 'bf16': False, 'memory_efficient_bf16': False, 'fp16': True, 'memory_efficient_fp16': False, 'fp16_no_flatten_grads': False, 'fp16_init_scale': 128, 'fp16_scale_window': None, 'fp16_scale_tolerance': 0.0, 'on_cpu_convert_precision': False, 'min_loss_scale': 0.0001, 'threshold_loss_scale': None, 'amp': False, 'amp_batch_retries': 2, 'amp_init_scale': 128, 'amp_scale_window': None, 'user_dir': '/workspace/SynthAVSR/avhubert', 'empty_cache_freq': 0, 'all_gather_list_size': 16384, 'model_parallel_size': 1, 'quantization_config_path': None, 'profile': False, 'reset_logging': False, 'suppress_crashes': False, 'use_plasma_view': False, 'plasma_path': '/tmp/plasma'}, 'common_eval': {'_name': None, 'path': None, 'post_process': None, 'quiet': False, 'model_overrides': '{}', 'results_path': None}, 'distributed_training': {'_name': None, 'distributed_world_size': 2, 'distributed_num_procs': 2, 'distributed_rank': 0, 'distributed_backend': 'nccl', 'distributed_init_method': 'tcp://localhost:10589', 'distributed_port': 10589, 'device_id': 0, 'distributed_no_spawn': False, 'ddp_backend': 'c10d', 'ddp_comm_hook': 'none', 'bucket_cap_mb': 25, 'fix_batches_to_gpus': False, 'find_unused_parameters': True, 'gradient_as_bucket_view': False, 'fast_stat_sync': False, 'heartbeat_timeout': -1, 'broadcast_buffers': False, 'slowmo_momentum': None, 'slowmo_base_algorithm': 'localsgd', 'localsgd_frequency': 3, 'nprocs_per_node': 2, 'pipeline_model_parallel': False, 'pipeline_balance': None, 'pipeline_devices': None, 'pipeline_chunks': 0, 'pipeline_encoder_balance': None, 'pipeline_encoder_devices': None, 'pipeline_decoder_balance': None, 'pipeline_decoder_devices': None, 'pipeline_checkpoint': 'never', 'zero_sharding': 'none', 'fp16': True, 'memory_efficient_fp16': False, 'tpu': False, 'no_reshard_after_forward': False, 'fp32_reduce_scatter': False, 'cpu_offload': False, 'use_sharded_state': False, 'not_fsdp_flatten_parameters': False}, 'dataset': {'_name': None, 'num_workers': 0, 'skip_invalid_size_inputs_valid_test': False, 'max_tokens': 1000, 'batch_size': None, 'required_batch_size_multiple': 8, 'required_seq_len_multiple': 1, 'dataset_impl': None, 'data_buffer_size': 10, 'train_subset': 'train', 'valid_subset': 'valid', 'combine_valid_subsets': None, 'ignore_unused_valid_subsets': False, 'validate_interval': 2, 'validate_interval_updates': 0, 'validate_after_updates': 0, 'fixed_validation_seed': None, 'disable_validation': False, 'max_tokens_valid': 1000, 'batch_size_valid': None, 'max_valid_steps': None, 'curriculum': 0, 'gen_subset': 'test', 'num_shards': 1, 'shard_id': 0, 'grouped_shuffling': False, 'update_epoch_batch_itr': False, 'update_ordered_indices_seed': False}, 'optimization': {'_name': None, 'max_epoch': 0, 'max_update': 4000, 'stop_time_hours': 0.0, 'clip_norm': 0.0, 'sentence_avg': True, 'update_freq': [4], 'lr': [0.00015], 'stop_min_lr': -1.0, 'use_bmuf': False, 'skip_remainder_batch': False, 'debug_param_names': False}, 'checkpoint': {'_name': None, 'save_dir': '/tmp/exp_v4/train_30hal_v4_1_AV_noisy/checkpoints', 'restore_file': 'checkpoint_last.pt', 'continue_once': None, 'finetune_from_model': '/workspace/models/train_30hal_AV_noisy.pt', 'reset_dataloader': False, 'reset_lr_scheduler': False, 'reset_meters': False, 'reset_optimizer': False, 'optimizer_overrides': '{}', 'save_interval': 2, 'save_interval_updates': 0, 'keep_interval_updates': 1, 'keep_interval_updates_pattern': -1, 'keep_last_epochs': -1, 'keep_best_checkpoints': -1, 'no_save': False, 'no_epoch_checkpoints': True, 'no_last_checkpoints': False, 'no_save_optimizer_state': False, 'best_checkpoint_metric': 'accuracy', 'maximize_best_checkpoint_metric': True, 'patience': -1, 'checkpoint_suffix': '', 'checkpoint_shard_count': 1, 'load_checkpoint_on_all_dp_ranks': False, 'write_checkpoints_asynchronously': False, 'model_parallel_size': 1}, 'bmuf': {'_name': None, 'block_lr': 1.0, 'block_momentum': 0.875, 'global_sync_iter': 50, 'warmup_iterations': 500, 'use_nbm': False, 'average_sync': False, 'distributed_world_size': 2}, 'generation': {'_name': None, 'beam': 5, 'beam_mt': 0, 'nbest': 1, 'max_len_a': 0.0, 'max_len_b': 200, 'max_len_a_mt': 0.0, 'max_len_b_mt': 200, 'min_len': 1, 'match_source_len': False, 'unnormalized': False, 'no_early_stop': False, 'no_beamable_mm': False, 'lenpen': 1.0, 'lenpen_mt': 1.0, 'unkpen': 0.0, 'replace_unk': None, 'sacrebleu': False, 'score_reference': False, 'prefix_size': 0, 'no_repeat_ngram_size': 0, 'sampling': False, 'sampling_topk': -1, 'sampling_topp': -1.0, 'constraints': None, 'temperature': 1.0, 'diverse_beam_groups': -1, 'diverse_beam_strength': 0.5, 'diversity_rate': -1.0, 'print_alignment': None, 'print_step': False, 'lm_path': None, 'lm_weight': 0.0, 'iter_decode_eos_penalty': 0.0, 'iter_decode_max_iter': 10, 'iter_decode_force_max_iter': False, 'iter_decode_with_beam': 1, 'iter_decode_with_external_reranker': False, 'retain_iter_history': False, 'retain_dropout': False, 'retain_dropout_modules': None, 'decoding_format': None, 'no_seed_provided': False, 'eos_token': None}, 'eval_lm': {'_name': None, 'output_word_probs': False, 'output_word_stats': False, 'context_window': 0, 'softmax_batch': 9223372036854775807}, 'interactive': {'_name': None, 'buffer_size': 0, 'input': '-'}, 'model': {'_name': 'av_hubert_seq2seq', 'w2v_path': '/workspace/SynthAVSR/checkpoints/large_vox_iter5.pt', 'no_pretrained_weights': False, 'dropout_input': 0.0, 'final_dropout': 0.0, 'dropout': 0.0, 'attention_dropout': 0.0, 'activation_dropout': 0.1, 'apply_mask': False, 'mask_length': 10, 'mask_prob': 0.75, 'mask_selection': static, 'mask_other': 0.0, 'no_mask_overlap': False, 'mask_channel_length': 64, 'mask_channel_prob': 0.5, 'mask_channel_selection': static, 'mask_channel_other': 0.0, 'no_mask_channel_overlap': False, 'freeze_finetune_updates': 400, 'feature_grad_mult': 1.0, 'layerdrop': 0.1, 'normalize': '${task.normalize}', 'data': '${task.data}', 'w2v_args': None, 'decoder_embed_dim': 1024, 'decoder_ffn_embed_dim': 4096, 'decoder_layers': 9, 'decoder_layerdrop': 0.0, 'decoder_attention_heads': 8, 'decoder_learned_pos': False, 'decoder_normalize_before': True, 'no_token_positional_embeddings': False, 'decoder_dropout': 0.1, 'decoder_attention_dropout': 0.0, 'decoder_activation_dropout': 0.1, 'max_target_positions': 2048, 'share_decoder_input_output_embed': True, 'no_scale_embedding': True}, 'task': {'_name': 'av_hubert_pretraining', 'data': '/workspace/exp_v4/data_local', 'input_modality': 'video', 'labels': ['wrd'], 'label_dir': '/workspace/exp_v4/data_local', 'label_rate': -1, 'sample_rate': 16000, 'normalize': True, 'enable_padding': False, 'max_sample_size': 500, 'min_sample_size': None, 'max_trim_sample_size': '${task.max_sample_size}', 'single_target': True, 'random_crop': False, 'pad_audio': True, 'pdb': False, 'stack_order_audio': 4, 'skip_verify': False, 'image_aug': True, 'image_crop_size': 88, 'image_mean': 0.421, 'image_std': 0.165, 'modalities': ['audio', 'video'], 'is_s2s': True, 'tokenizer_bpe_name': 'sentencepiece', 'tokenizer_bpe_model': '/workspace/spm500/spm_unigram500.model', 'noise_wav': '/workspace/exp_v4/noise_local', 'noise_prob': 0.4, 'noise_snr': '(-5, 10)', 'noise_num': 1, 'video_base_shift': 2, 'video_jitter_max': 3, 'visual_dr_prob': 0.8, 'spec_aug_prob': 0.2, 'audio_gain_db': 6.0, 'fine_tuning': True, 'add_eos': True}, 'criterion': {'_name': 'label_smoothed_cross_entropy', 'label_smoothing': 0.1, 'report_accuracy': True, 'ignore_prefix_size': 0, 'sentence_avg': True}, 'optimizer': {'_name': 'adam', 'adam_betas': '(0.9,0.98)', 'adam_eps': 1e-08, 'weight_decay': 0.0, 'use_old_adam': False, 'fp16_adam_stats': False, 'tpu': False, 'lr': [0.00015]}, 'lr_scheduler': {'_name': 'tri_stage', 'warmup_steps': 400, 'hold_steps': 800, 'decay_steps': 2800, 'phase_ratio': None, 'init_lr_scale': 0.01, 'final_lr_scale': 0.1, 'max_update': 4000.0, 'lr': [0.00015]}, 'scoring': None, 'bpe': None, 'tokenizer': None, 'ema': {'_name': None, 'store_ema': False, 'ema_decay': 0.9999, 'ema_start_update': 0, 'ema_seed_model': None, 'ema_update_freq': 1, 'ema_fp32': False}, 'job_logging_cfg': {'version': 1, 'formatters': {'simple': {'format': '[%(asctime)s][%(name)s][%(levelname)s] - %(message)s'}}, 'handlers': {'console': {'class': 'logging.StreamHandler', 'formatter': 'simple', 'stream': 'ext://sys.stdout'}, 'file': {'class': 'logging.FileHandler', 'formatter': 'simple', 'filename': 'hydra_train.log'}}, 'root': {'level': 'INFO', 'handlers': ['console', 'file']}, 'disable_existing_loggers': False}}
+[2026-12-17 05:53:18,691][avhubert.hubert_pretraining][INFO] - current directory is /tmp/exp_v4/train_30hal_v4_1_AV_noisy
+[2026-12-17 05:53:18,691][avhubert.hubert_pretraining][INFO] - AVHubertPretrainingTask Config {'_name': 'av_hubert_pretraining', 'data': '/workspace/exp_v4/data_local', 'input_modality': 'video', 'labels': ['wrd'], 'label_dir': '/workspace/exp_v4/data_local', 'label_rate': -1, 'sample_rate': 16000, 'normalize': True, 'enable_padding': False, 'max_sample_size': 500, 'min_sample_size': None, 'max_trim_sample_size': '${task.max_sample_size}', 'single_target': True, 'random_crop': False, 'pad_audio': True, 'pdb': False, 'stack_order_audio': 4, 'skip_verify': False, 'image_aug': True, 'image_crop_size': 88, 'image_mean': 0.421, 'image_std': 0.165, 'modalities': ['audio', 'video'], 'is_s2s': True, 'tokenizer_bpe_name': 'sentencepiece', 'tokenizer_bpe_model': '/workspace/spm500/spm_unigram500.model', 'noise_wav': '/workspace/exp_v4/noise_local', 'noise_prob': 0.4, 'noise_snr': '(-5, 10)', 'noise_num': 1, 'video_base_shift': 2, 'video_jitter_max': 3, 'visual_dr_prob': 0.8, 'spec_aug_prob': 0.2, 'audio_gain_db': 6.0, 'fine_tuning': True, 'add_eos': True}
+[2026-12-17 05:53:21,706][avhubert.hubert_pretraining][INFO] - current directory is /tmp/exp_v4/train_30hal_v4_1_AV_noisy
+[2026-12-17 05:53:21,707][avhubert.hubert_pretraining][INFO] - AVHubertPretrainingTask Config {'_name': 'av_hubert_pretraining', 'data': '/workspace/exp_v4/data_local', 'input_modality': 'image', 'labels': ['km'], 'label_dir': '/checkpoint/bshi/data/lrs3//video/hubert/stitch-iters/envox-iter4-l12c2000/', 'label_rate': 25, 'sample_rate': 25, 'normalize': True, 'enable_padding': False, 'max_sample_size': 2000, 'min_sample_size': 5, 'max_trim_sample_size': 400, 'single_target': False, 'random_crop': True, 'pad_audio': False, 'pdb': False, 'stack_order_audio': 4, 'skip_verify': False, 'image_aug': True, 'image_crop_size': 88, 'image_mean': 0.421, 'image_std': 0.165, 'modalities': ['audio', 'video'], 'is_s2s': False, 'tokenizer_bpe_name': None, 'tokenizer_bpe_model': None, 'noise_wav': None, 'noise_prob': 0.0, 'noise_snr': '0', 'noise_num': 1, 'video_base_shift': 0, 'video_jitter_max': 0, 'visual_dr_prob': 0.0, 'spec_aug_prob': 0.0, 'audio_gain_db': 0.0, 'fine_tuning': False, 'add_eos': True}
+[2026-12-17 05:53:21,716][avhubert.hubert][INFO] - HubertModel Config: {'_name': 'av_hubert', 'label_rate': 25, 'input_modality': '${task.input_modality}', 'extractor_mode': default, 'encoder_layers': 24, 'encoder_embed_dim': 1024, 'encoder_ffn_embed_dim': 4096, 'encoder_attention_heads': 16, 'activation_fn': gelu, 'dropout': 0.0, 'attention_dropout': 0.0, 'activation_dropout': 0.1, 'encoder_layerdrop': 0.1, 'dropout_input': 0.0, 'dropout_features': 0.1, 'final_dim': 256, 'untie_final_proj': True, 'layer_norm_first': True, 'conv_feature_layers': '[(512,10,5)] + [(512,3,2)] * 4 + [(512,2,2)] * 2', 'conv_bias': False, 'logit_temp': 0.1, 'target_glu': False, 'feature_grad_mult': 1.0, 'mask_length_audio': 10, 'mask_prob_audio': 0.8, 'mask_length_image': 5, 'mask_prob_image': 0.3, 'mask_selection': static, 'mask_other': 0.0, 'no_mask_overlap': False, 'mask_min_space': 1, 'mask_channel_length': 10, 'mask_channel_prob': 0.0, 'mask_channel_selection': static, 'mask_channel_other': 0.0, 'no_mask_channel_overlap': False, 'mask_channel_min_space': 1, 'conv_pos': 128, 'conv_pos_groups': 16, 'latent_temp': [2.0, 0.5, 0.999995], 'skip_masked': False, 'skip_nomask': False, 'resnet_relu_type': 'prelu', 'resnet_weights': None, 'sim_type': 'cosine', 'sub_encoder_layers': 0, 'audio_feat_dim': 104, 'modality_dropout': 0.5, 'audio_dropout': 0.5, 'modality_fuse': 'concat', 'selection_type': 'same_seq', 'masking_type': 'input', 'decoder_embed_dim': 768, 'decoder_ffn_embed_dim': 3072, 'decoder_layers': 6, 'decoder_layerdrop': 0.0, 'decoder_attention_heads': 4, 'decoder_learned_pos': False, 'decoder_normalize_before': False, 'no_token_positional_embeddings': False, 'decoder_dropout': 0.1, 'decoder_attention_dropout': 0.1, 'decoder_activation_dropout': 0.0, 'max_target_positions': 2048, 'share_decoder_input_output_embed': False, 'no_scale_embedding': True, 'required_seq_len_multiple': 1, 'layer_type': transformer, 'checkpoint_activations': False, 'wav_input': None, 'w2v_path': None}
+[2026-12-17 05:53:33,261][fairseq_cli.train][INFO] - AVHubertSeq2Seq(
+  (encoder): HubertEncoderWrapper(
+    (w2v_model): AVHubertModel(
+      (feature_extractor_audio): SubModel(
+        (proj): Linear(in_features=104, out_features=1024, bias=True)
+      )
+      (feature_extractor_video): SubModel(
+        (resnet): ResEncoder(
+          (frontend3D): Sequential(
+            (0): Conv3d(1, 64, kernel_size=(5, 7, 7), stride=(1, 2, 2), padding=(2, 3, 3), bias=False)
+            (1): BatchNorm3d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+            (2): PReLU(num_parameters=64)
+            (3): MaxPool3d(kernel_size=(1, 3, 3), stride=(1, 2, 2), padding=(0, 1, 1), dilation=1, ceil_mode=False)
+          )
+          (trunk): ResNet(
+            (layer1): Sequential(
+              (0): BasicBlock(
+                (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (relu1): PReLU(num_parameters=64)
+                (relu2): PReLU(num_parameters=64)
+                (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+              (1): BasicBlock(
+                (conv1): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn1): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (relu1): PReLU(num_parameters=64)
+                (relu2): PReLU(num_parameters=64)
+                (conv2): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn2): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (layer2): Sequential(
+              (0): BasicBlock(
+                (conv1): Conv2d(64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+                (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (relu1): PReLU(num_parameters=128)
+                (relu2): PReLU(num_parameters=128)
+                (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (downsample): Sequential(
+                  (0): Conv2d(64, 128, kernel_size=(1, 1), stride=(2, 2), bias=False)
+                  (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                )
+              )
+              (1): BasicBlock(
+                (conv1): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (relu1): PReLU(num_parameters=128)
+                (relu2): PReLU(num_parameters=128)
+                (conv2): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn2): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (layer3): Sequential(
+              (0): BasicBlock(
+                (conv1): Conv2d(128, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+                (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (relu1): PReLU(num_parameters=256)
+                (relu2): PReLU(num_parameters=256)
+                (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (downsample): Sequential(
+                  (0): Conv2d(128, 256, kernel_size=(1, 1), stride=(2, 2), bias=False)
+                  (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                )
+              )
+              (1): BasicBlock(
+                (conv1): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (relu1): PReLU(num_parameters=256)
+                (relu2): PReLU(num_parameters=256)
+                (conv2): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn2): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (layer4): Sequential(
+              (0): BasicBlock(
+                (conv1): Conv2d(256, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+                (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (relu1): PReLU(num_parameters=512)
+                (relu2): PReLU(num_parameters=512)
+                (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (downsample): Sequential(
+                  (0): Conv2d(256, 512, kernel_size=(1, 1), stride=(2, 2), bias=False)
+                  (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                )
+              )
+              (1): BasicBlock(
+                (conv1): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+                (relu1): PReLU(num_parameters=512)
+                (relu2): PReLU(num_parameters=512)
+                (conv2): Conv2d(512, 512, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn2): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (avgpool): AdaptiveAvgPool2d(output_size=1)
+          )
+        )
+        (proj): Linear(in_features=512, out_features=1024, bias=True)
+      )
+      (post_extract_proj): Linear(in_features=2048, out_features=1024, bias=True)
+      (dropout_input): Dropout(p=0.0, inplace=False)
+      (dropout_features): Dropout(p=0.1, inplace=False)
+      (encoder): TransformerEncoder(
+        (pos_conv): Sequential(
+          (0): Conv1d(1024, 1024, kernel_size=(128,), stride=(1,), padding=(64,), groups=16)
+          (1): SamePad()
+          (2): GELU(approximate='none')
+        )
+        (layers): ModuleList(
+          (0-23): 24 x TransformerSentenceEncoderLayer(
+            (self_attn): MultiheadAttention(
+              (dropout_module): FairseqDropout()
+              (k_proj): Linear(in_features=1024, out_features=1024, bias=True)
+              (v_proj): Linear(in_features=1024, out_features=1024, bias=True)
+              (q_proj): Linear(in_features=1024, out_features=1024, bias=True)
+              (out_proj): Linear(in_features=1024, out_features=1024, bias=True)
+            )
+            (dropout1): Dropout(p=0.0, inplace=False)
+            (dropout2): Dropout(p=0.1, inplace=False)
+            (dropout3): Dropout(p=0.0, inplace=False)
+            (self_attn_layer_norm): LayerNorm((1024,), eps=1e-05, elementwise_affine=True)
+            (fc1): Linear(in_features=1024, out_features=4096, bias=True)
+            (fc2): Linear(in_features=4096, out_features=1024, bias=True)
+            (final_layer_norm): LayerNorm((1024,), eps=1e-05, elementwise_affine=True)
+          )
+        )
+        (layer_norm): LayerNorm((1024,), eps=1e-05, elementwise_affine=True)
+      )
+      (layer_norm): LayerNorm((2048,), eps=1e-05, elementwise_affine=True)
+      (final_proj): None
+    )
+  )
+  (decoder): TransformerDecoder(
+    (embed_tokens): Embedding(500, 1024, padding_idx=1)
+    (embed_positions): SinusoidalPositionalEmbedding()
+    (layers): ModuleList(
+      (0-8): 9 x TransformerDecoderLayer(
+        (dropout_module): FairseqDropout()
+        (self_attn): MultiheadAttention(
+          (dropout_module): FairseqDropout()
+          (k_proj): Linear(in_features=1024, out_features=1024, bias=True)
+          (v_proj): Linear(in_features=1024, out_features=1024, bias=True)
+          (q_proj): Linear(in_features=1024, out_features=1024, bias=True)
+          (out_proj): Linear(in_features=1024, out_features=1024, bias=True)
+        )
+        (activation_dropout_module): FairseqDropout()
+        (self_attn_layer_norm): LayerNorm((1024,), eps=1e-05, elementwise_affine=True)
+        (encoder_attn): MultiheadAttention(
+          (dropout_module): FairseqDropout()
+          (k_proj): Linear(in_features=1024, out_features=1024, bias=True)
+          (v_proj): Linear(in_features=1024, out_features=1024, bias=True)
+          (q_proj): Linear(in_features=1024, out_features=1024, bias=True)
+          (out_proj): Linear(in_features=1024, out_features=1024, bias=True)
+        )
+        (encoder_attn_layer_norm): LayerNorm((1024,), eps=1e-05, elementwise_affine=True)
+        (fc1): Linear(in_features=1024, out_features=4096, bias=True)
+        (fc2): Linear(in_features=4096, out_features=1024, bias=True)
+        (final_layer_norm): LayerNorm((1024,), eps=1e-05, elementwise_affine=True)
+      )
+    )
+    (layer_norm): LayerNorm((1024,), eps=1e-05, elementwise_affine=True)
+  )
+)
+[2026-12-17 05:53:33,265][fairseq_cli.train][INFO] - task: AVHubertPretrainingTask
+[2026-12-17 05:53:33,265][fairseq_cli.train][INFO] - model: AVHubertSeq2Seq
+[2026-12-17 05:53:33,265][fairseq_cli.train][INFO] - criterion: LabelSmoothedCrossEntropyCriterion
+[2026-12-17 05:53:33,268][fairseq_cli.train][INFO] - num. shared model params: 476,820,200 (num. trained: 476,820,200)
+[2026-12-17 05:53:33,270][fairseq_cli.train][INFO] - num. expert model params: 0 (num. trained: 0)
+[2026-12-17 05:53:33,271][avhubert.hubert_pretraining][INFO] - Using tokenizer
+[2026-12-17 05:53:33,289][avhubert.hubert_dataset][INFO] - max_keep=500, min_keep=None, loaded 344, skipped 0 short and 0 long and 0 unaligned, longest-loaded=470, shortest-loaded=48
+[2026-12-17 05:53:33,292][avhubert.hubert_dataset][INFO] - /workspace/exp_v4/data_local/valid.wrd is sequence label. skipped
+[2026-12-17 05:53:33,292][avhubert.hubert_dataset][INFO] - image transform: Compose(
+    Normalize(mean=0.0, std=255.0)
+    <avhubert.utils.CenterCrop object at 0x716b201b2fd0>
+    Normalize(mean=0.421, std=0.165)
+)
+[2026-12-17 05:53:33,292][avhubert.hubert_dataset][INFO] - pad_audio=True, random_crop=False, normalize=True, max_sample_size=500, seqs2seq data=True,
+[2026-12-17 05:53:33,292][avhubert.hubert_dataset][INFO] - Noise wav: /workspace/exp_v4/noise_local/valid.tsv->200 wav, Prob: 0.4, SNR: (-5, 10), Number of mixture: 1
+[2026-12-17 05:53:54,182][fairseq.trainer][INFO] - detected shared parameter: encoder.w2v_model.feature_extractor_video.resnet.frontend3D.0.bias <- encoder.w2v_model.feature_extractor_video.resnet.trunk.layer1.0.conv1.bias
+[2026-12-17 05:53:54,182][fairseq.trainer][INFO] - detected shared parameter: encoder.w2v_model.feature_extractor_video.resnet.frontend3D.0.bias <- encoder.w2v_model.feature_extractor_video.resnet.trunk.layer1.0.conv2.bias
+[2026-12-17 05:53:54,182][fairseq.trainer][INFO] - detected shared parameter: encoder.w2v_model.feature_extractor_video.resnet.frontend3D.0.bias <- encoder.w2v_model.feature_extractor_video.resnet.trunk.layer1.1.conv1.bias
+[2026-12-17 05:53:54,182][fairseq.trainer][INFO] - detected shared parameter: encoder.w2v_model.feature_extractor_video.resnet.frontend3D.0.bias <- encoder.w2v_model.feature_extractor_video.resnet.trunk.layer1.1.conv2.bias
+[2026-12-17 05:53:54,182][fairseq.trainer][INFO] - detected shared parameter: encoder.w2v_model.feature_extractor_video.resnet.frontend3D.0.bias <- encoder.w2v_model.feature_extractor_video.resnet.trunk.layer2.0.conv1.bias
+[2026-12-17 05:53:54,182][fairseq.trainer][INFO] - detected shared parameter: encoder.w2v_model.feature_extractor_video.resnet.frontend3D.0.bias <- encoder.w2v_model.feature_extractor_video.resnet.trunk.layer2.0.conv2.bias
+[2026-12-17 05:53:54,182][fairseq.trainer][INFO] - detected shared parameter: encoder.w2v_model.feature_extractor_video.resnet.frontend3D.0.bias <- encoder.w2v_model.feature_extractor_video.resnet.trunk.layer2.0.downsample.0.bias
+[2026-12-17 05:53:54,182][fairseq.trainer][INFO] - detected shared parameter: encoder.w2v_model.feature_extractor_video.resnet.frontend3D.0.bias <- encoder.w2v_model.feature_extractor_video.resnet.trunk.layer2.1.conv1.bias
+[2026-12-17 05:53:54,183][fairseq.trainer][INFO] - detected shared parameter: encoder.w2v_model.feature_extractor_video.resnet.frontend3D.0.bias <- encoder.w2v_model.feature_extractor_video.resnet.trunk.layer2.1.conv2.bias
+[2026-12-17 05:53:54,183][fairseq.trainer][INFO] - detected shared parameter: encoder.w2v_model.feature_extractor_video.resnet.frontend3D.0.bias <- encoder.w2v_model.feature_extractor_video.resnet.trunk.layer3.0.conv1.bias
+[2026-12-17 05:53:54,183][fairseq.trainer][INFO] - detected shared parameter: encoder.w2v_model.feature_extractor_video.resnet.frontend3D.0.bias <- encoder.w2v_model.feature_extractor_video.resnet.trunk.layer3.0.conv2.bias
+[2026-12-17 05:53:54,183][fairseq.trainer][INFO] - detected shared parameter: encoder.w2v_model.feature_extractor_video.resnet.frontend3D.0.bias <- encoder.w2v_model.feature_extractor_video.resnet.trunk.layer3.0.downsample.0.bias
+[2026-12-17 05:53:54,183][fairseq.trainer][INFO] - detected shared parameter: encoder.w2v_model.feature_extractor_video.resnet.frontend3D.0.bias <- encoder.w2v_model.feature_extractor_video.resnet.trunk.layer3.1.conv1.bias
+[2026-12-17 05:53:54,183][fairseq.trainer][INFO] - detected shared parameter: encoder.w2v_model.feature_extractor_video.resnet.frontend3D.0.bias <- encoder.w2v_model.feature_extractor_video.resnet.trunk.layer3.1.conv2.bias
+[2026-12-17 05:53:54,183][fairseq.trainer][INFO] - detected shared parameter: encoder.w2v_model.feature_extractor_video.resnet.frontend3D.0.bias <- encoder.w2v_model.feature_extractor_video.resnet.trunk.layer4.0.conv1.bias
+[2026-12-17 05:53:54,183][fairseq.trainer][INFO] - detected shared parameter: encoder.w2v_model.feature_extractor_video.resnet.frontend3D.0.bias <- encoder.w2v_model.feature_extractor_video.resnet.trunk.layer4.0.conv2.bias
+[2026-12-17 05:53:54,183][fairseq.trainer][INFO] - detected shared parameter: encoder.w2v_model.feature_extractor_video.resnet.frontend3D.0.bias <- encoder.w2v_model.feature_extractor_video.resnet.trunk.layer4.0.downsample.0.bias
+[2026-12-17 05:53:54,183][fairseq.trainer][INFO] - detected shared parameter: encoder.w2v_model.feature_extractor_video.resnet.frontend3D.0.bias <- encoder.w2v_model.feature_extractor_video.resnet.trunk.layer4.1.conv1.bias
+[2026-12-17 05:53:54,183][fairseq.trainer][INFO] - detected shared parameter: encoder.w2v_model.feature_extractor_video.resnet.frontend3D.0.bias <- encoder.w2v_model.feature_extractor_video.resnet.trunk.layer4.1.conv2.bias
+[2026-12-17 05:53:54,754][fairseq.utils][INFO] - ***********************CUDA enviroments for all 2 workers***********************
+[2026-12-17 05:53:54,754][fairseq.utils][INFO] - rank   0: capabilities =  8.9  ; total memory = 20.000 GB ; name = NVIDIA GeForce RTX 4090                 
+[2026-12-17 05:53:54,754][fairseq.utils][INFO] - rank   1: capabilities =  8.9  ; total memory = 20.000 GB ; name = NVIDIA GeForce RTX 4090                 
+[2026-12-17 05:53:54,754][fairseq.utils][INFO] - ***********************CUDA enviroments for all 2 workers***********************
+[2026-12-17 05:53:54,755][fairseq_cli.train][INFO] - training on 2 devices (GPUs/TPUs)
+[2026-12-17 05:53:54,755][fairseq_cli.train][INFO] - max tokens per device = 1000 and max sentences per device = None
+[2026-12-17 05:53:54,756][fairseq.checkpoint_utils][INFO] - loading pretrained model from /workspace/models/train_30hal_AV_noisy.pt: optimizer, lr scheduler, meters, dataloader will be reset
+[2026-12-17 05:53:54,756][fairseq.trainer][INFO] - Preparing to load checkpoint /workspace/models/train_30hal_AV_noisy.pt
+[2026-12-17 05:54:25,184][fairseq.trainer][INFO] - Loaded checkpoint /workspace/models/train_30hal_AV_noisy.pt (epoch 35 @ 0 updates)
+[2026-12-17 05:54:25,184][fairseq.trainer][INFO] - loading train data for epoch 1
+[2026-12-17 05:54:25,185][avhubert.hubert_pretraining][INFO] - Using tokenizer
+[2026-12-17 05:54:25,390][avhubert.hubert_dataset][INFO] - max_keep=500, min_keep=None, loaded 13656, skipped 0 short and 0 long and 0 unaligned, longest-loaded=485, shortest-loaded=22
+[2026-12-17 05:54:25,400][avhubert.hubert_dataset][INFO] - /workspace/exp_v4/data_local/train.wrd is sequence label. skipped
+[2026-12-17 05:54:25,400][avhubert.hubert_dataset][INFO] - image transform: Compose(
+    <avhubert.utils.VisualDomainRandomization object at 0x716b32908640>
+    Normalize(mean=0.0, std=255.0)
+    RandomCrop(size=(88, 88))
+    <avhubert.utils.HorizontalFlip object at 0x716b32944160>
+    Normalize(mean=0.421, std=0.165)
+)
+[2026-12-17 05:54:25,400][avhubert.hubert_dataset][INFO] - pad_audio=True, random_crop=False, normalize=True, max_sample_size=500, seqs2seq data=True,
+[2026-12-17 05:54:25,400][avhubert.hubert_dataset][INFO] - Noise wav: /workspace/exp_v4/noise_local/train.tsv->200 wav, Prob: 0.4, SNR: (-5, 10), Number of mixture: 1
+[2026-12-17 05:54:25,403][fairseq.tasks.fairseq_task][INFO] - can_reuse_epoch_itr = True
+[2026-12-17 05:54:25,404][fairseq.tasks.fairseq_task][INFO] - reuse_dataloader = True
+[2026-12-17 05:54:25,404][fairseq.tasks.fairseq_task][INFO] - rebuild_batches = False
+[2026-12-17 05:54:25,404][fairseq.tasks.fairseq_task][INFO] - creating new batches for epoch 1
+[2026-12-17 05:54:27,204][fairseq_cli.train][INFO] - begin dry-run validation on "valid" subset
+[2026-12-17 05:54:27,205][fairseq.tasks.fairseq_task][INFO] - can_reuse_epoch_itr = True
+[2026-12-17 05:54:27,206][fairseq.tasks.fairseq_task][INFO] - reuse_dataloader = True
+[2026-12-17 05:54:27,206][fairseq.tasks.fairseq_task][INFO] - rebuild_batches = False
+[2026-12-17 05:54:27,206][fairseq.tasks.fairseq_task][INFO] - creating new batches for epoch 1
+[2026-12-17 05:54:35,306][fairseq.data.iterators][INFO] - grouped total_num_itrs = 393
+[2026-12-17 05:54:35,317][fairseq.trainer][INFO] - begin training epoch 1
+[2026-12-17 05:54:35,318][fairseq_cli.train][INFO] - Start iterating over samples
+[2026-12-17 05:57:10,582][train_inner][INFO] - {"epoch": 1, "update": 0.127, "loss": "35.998", "nll_loss": "0.395", "total": "767.56", "n_correct": "738.34", "ppl": "1.32", "accuracy": "96.193", "wps": "261.2", "ups": "0.34", "wpb": "767.6", "bsz": "35.1", "num_updates": "50", "lr": "2.00625e-05", "gnorm": "7.37", "loss_scale": "128", "train_wall": "151", "gb_free": "9", "wall": "196"}
+[2026-12-17 05:59:32,845][train_inner][INFO] - {"epoch": 1, "update": 0.254, "loss": "35.981", "nll_loss": "0.387", "total": "764.24", "n_correct": "735.44", "ppl": "1.31", "accuracy": "96.232", "wps": "268.6", "ups": "0.35", "wpb": "764.2", "bsz": "34.9", "num_updates": "100", "lr": "3.8625e-05", "gnorm": "7.317", "loss_scale": "128", "train_wall": "142", "gb_free": "9", "wall": "338"}
+[2026-12-17 06:01:54,720][train_inner][INFO] - {"epoch": 1, "update": 0.382, "loss": "35.402", "nll_loss": "0.384", "total": "781.74", "n_correct": "752.44", "ppl": "1.3", "accuracy": "96.252", "wps": "275.5", "ups": "0.35", "wpb": "781.7", "bsz": "36.2", "num_updates": "150", "lr": "5.71875e-05", "gnorm": "7.214", "loss_scale": "128", "train_wall": "141", "gb_free": "9", "wall": "480"}
+[2026-12-17 06:04:16,923][train_inner][INFO] - {"epoch": 1, "update": 0.509, "loss": "36.436", "nll_loss": "0.356", "total": "768.72", "n_correct": "744.22", "ppl": "1.28", "accuracy": "96.813", "wps": "270.3", "ups": "0.35", "wpb": "768.7", "bsz": "34.1", "num_updates": "200", "lr": "7.575e-05", "gnorm": "6.789", "loss_scale": "128", "train_wall": "142", "gb_free": "9", "wall": "622"}
+[2026-12-17 06:06:37,173][train_inner][INFO] - {"epoch": 1, "update": 0.636, "loss": "36.498", "nll_loss": "0.381", "total": "764.26", "n_correct": "735.98", "ppl": "1.3", "accuracy": "96.3", "wps": "272.5", "ups": "0.36", "wpb": "764.3", "bsz": "34.3", "num_updates": "250", "lr": "9.43125e-05", "gnorm": "7.562", "loss_scale": "128", "train_wall": "140", "gb_free": "9", "wall": "762"}
+[2026-12-17 06:08:59,540][train_inner][INFO] - {"epoch": 1, "update": 0.763, "loss": "36.038", "nll_loss": "0.371", "total": "740.76", "n_correct": "714.84", "ppl": "1.29", "accuracy": "96.501", "wps": "260.2", "ups": "0.35", "wpb": "740.8", "bsz": "33.5", "num_updates": "300", "lr": "0.000112875", "gnorm": "7.39", "loss_scale": "128", "train_wall": "142", "gb_free": "9", "wall": "905"}
+[2026-12-17 06:11:21,435][train_inner][INFO] - {"epoch": 1, "update": 0.891, "loss": "35.314", "nll_loss": "0.368", "total": "762.24", "n_correct": "735.88", "ppl": "1.29", "accuracy": "96.542", "wps": "268.6", "ups": "0.35", "wpb": "762.2", "bsz": "35.1", "num_updates": "350", "lr": "0.000131437", "gnorm": "6.896", "loss_scale": "128", "train_wall": "141", "gb_free": "9", "wall": "1047"}
+[2026-12-17 06:13:15,841][fairseq_cli.train][INFO] - end of epoch 1 (average epoch stats below)
+[2026-12-17 06:13:15,841][train][INFO] - {"epoch": 1, "train_loss": "35.97", "train_nll_loss": "0.379", "train_total": "762.715", "train_n_correct": "735.191", "train_ppl": "1.3", "train_accuracy": "96.391", "train_wps": "269.5", "train_ups": "0.35", "train_wpb": "762.7", "train_bsz": "34.7", "train_num_updates": "393", "train_lr": "0.000147401", "train_gnorm": "7.31", "train_loss_scale": "128", "train_train_wall": "1113", "train_gb_free": "9", "train_wall": "1161"}
+[2026-12-17 06:13:15,848][fairseq.tasks.fairseq_task][INFO] - can_reuse_epoch_itr = True
+[2026-12-17 06:13:17,308][fairseq.data.iterators][INFO] - grouped total_num_itrs = 393
+[2026-12-17 06:13:17,312][fairseq.trainer][INFO] - begin training epoch 2
+[2026-12-17 06:13:17,312][fairseq_cli.train][INFO] - Start iterating over samples
+[2026-12-17 06:13:46,657][train_inner][INFO] - {"epoch": 2, "update": 1.018, "loss": "36.506", "nll_loss": "0.384", "total": "749.9", "n_correct": "722.42", "ppl": "1.3", "accuracy": "96.336", "wps": "258.2", "ups": "0.34", "wpb": "749.9", "bsz": "33.8", "num_updates": "400", "lr": "0.00015", "gnorm": "7.986", "loss_scale": "128", "train_wall": "141", "gb_free": "9", "wall": "1192"}
+[2026-12-17 06:16:12,014][train_inner][INFO] - {"epoch": 2, "update": 1.145, "loss": "35.521", "nll_loss": "0.333", "total": "751.62", "n_correct": "731.34", "ppl": "1.26", "accuracy": "97.302", "wps": "258.5", "ups": "0.34", "wpb": "751.6", "bsz": "33.9", "num_updates": "450", "lr": "0.00015", "gnorm": "33.563", "loss_scale": "128", "train_wall": "145", "gb_free": "7.3", "wall": "1337"}
+[2026-12-17 06:16:27,121][fairseq.trainer][INFO] - NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 64.0
+[2026-12-17 06:18:46,261][train_inner][INFO] - {"epoch": 2, "update": 1.275, "loss": "34.918", "nll_loss": "0.306", "total": "777.08", "n_correct": "759.28", "ppl": "1.24", "accuracy": "97.709", "wps": "251.9", "ups": "0.32", "wpb": "777.1", "bsz": "35.1", "num_updates": "500", "lr": "0.00015", "gnorm": "25.528", "loss_scale": "64", "train_wall": "153", "gb_free": "6.9", "wall": "1492"}
+[2026-12-17 06:21:10,431][train_inner][INFO] - {"epoch": 2, "update": 1.402, "loss": "34.921", "nll_loss": "0.278", "total": "776.2", "n_correct": "763.2", "ppl": "1.21", "accuracy": "98.325", "wps": "269.2", "ups": "0.35", "wpb": "776.2", "bsz": "34.5", "num_updates": "550", "lr": "0.00015", "gnorm": "25.584", "loss_scale": "64", "train_wall": "143", "gb_free": "6.9", "wall": "1636"}
+[2026-12-17 06:23:33,199][train_inner][INFO] - {"epoch": 2, "update": 1.529, "loss": "31.155", "nll_loss": "0.278", "total": "752.7", "n_correct": "739.6", "ppl": "1.21", "accuracy": "98.26", "wps": "263.6", "ups": "0.35", "wpb": "752.7", "bsz": "37.4", "num_updates": "600", "lr": "0.00015", "gnorm": "18.665", "loss_scale": "64", "train_wall": "142", "gb_free": "7.1", "wall": "1778"}
+[2026-12-17 06:24:46,118][fairseq.trainer][INFO] - NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 32.0
+[2026-12-17 06:25:58,013][train_inner][INFO] - {"epoch": 2, "update": 1.659, "loss": "32.952", "nll_loss": "0.278", "total": "766.76", "n_correct": "753.98", "ppl": "1.21", "accuracy": "98.333", "wps": "264.7", "ups": "0.35", "wpb": "766.8", "bsz": "36", "num_updates": "650", "lr": "0.00015", "gnorm": "24.949", "loss_scale": "32", "train_wall": "144", "gb_free": "6.9", "wall": "1923"}
+[2026-12-17 06:28:20,309][train_inner][INFO] - {"epoch": 2, "update": 1.786, "loss": "35.738", "nll_loss": "0.283", "total": "758.12", "n_correct": "744.7", "ppl": "1.22", "accuracy": "98.23", "wps": "266.4", "ups": "0.35", "wpb": "758.1", "bsz": "33", "num_updates": "700", "lr": "0.00015", "gnorm": "24.895", "loss_scale": "32", "train_wall": "142", "gb_free": "6.7", "wall": "2066"}
+[2026-12-17 06:30:44,459][train_inner][INFO] - {"epoch": 2, "update": 1.913, "loss": "36.471", "nll_loss": "0.305", "total": "762.74", "n_correct": "745.52", "ppl": "1.24", "accuracy": "97.742", "wps": "264.6", "ups": "0.35", "wpb": "762.7", "bsz": "33", "num_updates": "750", "lr": "0.00015", "gnorm": "29.326", "loss_scale": "32", "train_wall": "143", "gb_free": "6.9", "wall": "2210"}
+[2026-12-17 06:32:15,610][fairseq_cli.train][INFO] - begin validation on "valid" subset
+[2026-12-17 06:32:15,611][fairseq.tasks.fairseq_task][INFO] - can_reuse_epoch_itr = True
+[2026-12-17 06:32:25,717][valid][INFO] - {"epoch": 2, "valid_loss": "30.119", "valid_nll_loss": "0.929", "valid_total": "176.643", "valid_n_correct": "155.964", "valid_ppl": "1.9", "valid_accuracy": "88.294", "valid_wps": "693.3", "valid_wpb": "176.6", "valid_bsz": "12.2", "valid_num_updates": "784"}
+[2026-12-17 06:32:25,718][fairseq.checkpoint_utils][INFO] - Preparing to save checkpoint for epoch 2 @ 784 updates
+[2026-12-17 06:32:25,719][fairseq.trainer][INFO] - Saving checkpoint to /tmp/exp_v4/train_30hal_v4_1_AV_noisy/checkpoints/checkpoint_best.pt
+[2026-12-17 06:32:37,830][fairseq.trainer][INFO] - Finished saving checkpoint to /tmp/exp_v4/train_30hal_v4_1_AV_noisy/checkpoints/checkpoint_best.pt
+[2026-12-17 06:32:41,171][fairseq.checkpoint_utils][INFO] - Saved checkpoint /tmp/exp_v4/train_30hal_v4_1_AV_noisy/checkpoints/checkpoint_best.pt (epoch 2 @ 784 updates, score 88.294) (writing took 15.45264620706439 seconds)
+[2026-12-17 06:32:41,172][fairseq_cli.train][INFO] - end of epoch 2 (average epoch stats below)
+[2026-12-17 06:32:41,173][train][INFO] - {"epoch": 2, "train_loss": "34.459", "train_nll_loss": "0.296", "train_total": "762.995", "train_n_correct": "747.327", "train_ppl": "1.23", "train_accuracy": "97.947", "train_wps": "256", "train_ups": "0.34", "train_wpb": "763", "train_bsz": "34.7", "train_num_updates": "784", "train_lr": "0.00015", "train_gnorm": "25.633", "train_loss_scale": "32", "train_train_wall": "1130", "train_gb_free": "6.9", "train_wall": "2326"}
+[2026-12-17 06:32:41,182][fairseq.tasks.fairseq_task][INFO] - can_reuse_epoch_itr = True
+[2026-12-17 06:32:41,808][fairseq.data.iterators][INFO] - grouped total_num_itrs = 393
+[2026-12-17 06:32:41,812][fairseq.trainer][INFO] - begin training epoch 3
+[2026-12-17 06:32:41,812][fairseq_cli.train][INFO] - Start iterating over samples
+[2026-12-17 06:33:32,389][train_inner][INFO] - {"epoch": 3, "update": 2.041, "loss": "33.258", "nll_loss": "0.296", "total": "766.06", "n_correct": "750.42", "ppl": "1.23", "accuracy": "97.958", "wps": "228.1", "ups": "0.3", "wpb": "766.1", "bsz": "36.1", "num_updates": "800", "lr": "0.00015", "gnorm": "23.596", "loss_scale": "32", "train_wall": "139", "gb_free": "7", "wall": "2378"}
+[2026-12-17 06:35:53,894][train_inner][INFO] - {"epoch": 3, "update": 2.168, "loss": "32.884", "nll_loss": "0.27", "total": "785.82", "n_correct": "773.96", "ppl": "1.21", "accuracy": "98.491", "wps": "277.7", "ups": "0.35", "wpb": "785.8", "bsz": "36.9", "num_updates": "850", "lr": "0.00015", "gnorm": "17.322", "loss_scale": "32", "train_wall": "141", "gb_free": "6.8", "wall": "2519"}
+[2026-12-17 06:38:14,983][train_inner][INFO] - {"epoch": 3, "update": 2.295, "loss": "36.41", "nll_loss": "0.268", "total": "748.24", "n_correct": "737.06", "ppl": "1.2", "accuracy": "98.506", "wps": "265.2", "ups": "0.35", "wpb": "748.2", "bsz": "31.7", "num_updates": "900", "lr": "0.00015", "gnorm": "20.633", "loss_scale": "32", "train_wall": "140", "gb_free": "6.9", "wall": "2660"}
+[2026-12-17 06:40:35,991][train_inner][INFO] - {"epoch": 3, "update": 2.422, "loss": "34.179", "nll_loss": "0.283", "total": "759.38", "n_correct": "745.84", "ppl": "1.22", "accuracy": "98.217", "wps": "269.3", "ups": "0.35", "wpb": "759.4", "bsz": "34.5", "num_updates": "950", "lr": "0.00015", "gnorm": "21.052", "loss_scale": "32", "train_wall": "140", "gb_free": "6.8", "wall": "2801"}
+[2026-12-17 06:42:55,821][train_inner][INFO] - {"epoch": 3, "update": 2.55, "loss": "34.623", "nll_loss": "0.264", "total": "761.9", "n_correct": "751.18", "ppl": "1.2", "accuracy": "98.593", "wps": "272.4", "ups": "0.36", "wpb": "761.9", "bsz": "33.8", "num_updates": "1000", "lr": "0.00015", "gnorm": "19.699", "loss_scale": "32", "train_wall": "139", "gb_free": "7.1", "wall": "2941"}
+[2026-12-17 06:45:15,544][train_inner][INFO] - {"epoch": 3, "update": 2.677, "loss": "34.486", "nll_loss": "0.277", "total": "762.88", "n_correct": "749.26", "ppl": "1.21", "accuracy": "98.215", "wps": "273", "ups": "0.36", "wpb": "762.9", "bsz": "34.2", "num_updates": "1050", "lr": "0.00015", "gnorm": "18.801", "loss_scale": "32", "train_wall": "139", "gb_free": "6.9", "wall": "3081"}
+[2026-12-17 06:47:35,937][train_inner][INFO] - {"epoch": 3, "update": 2.804, "loss": "33.316", "nll_loss": "0.275", "total": "759.98", "n_correct": "747.42", "ppl": "1.21", "accuracy": "98.347", "wps": "270.7", "ups": "0.36", "wpb": "760", "bsz": "35.3", "num_updates": "1100", "lr": "0.00015", "gnorm": "17.722", "loss_scale": "32", "train_wall": "140", "gb_free": "7.4", "wall": "3221"}
+[2026-12-17 06:49:56,099][train_inner][INFO] - {"epoch": 3, "update": 2.931, "loss": "32.954", "nll_loss": "0.295", "total": "768.7", "n_correct": "753.22", "ppl": "1.23", "accuracy": "97.986", "wps": "274.2", "ups": "0.36", "wpb": "768.7", "bsz": "36.4", "num_updates": "1150", "lr": "0.00015", "gnorm": "22.149", "loss_scale": "32", "train_wall": "139", "gb_free": "7.1", "wall": "3361"}
+[2026-12-17 06:51:03,184][fairseq_cli.train][INFO] - end of epoch 3 (average epoch stats below)
+[2026-12-17 06:51:03,185][train][INFO] - {"epoch": 3, "train_loss": "33.979", "train_nll_loss": "0.276", "train_total": "762.891", "train_n_correct": "750.181", "train_ppl": "1.21", "train_accuracy": "98.334", "train_wps": "272.1", "train_ups": "0.36", "train_wpb": "762.9", "train_bsz": "34.7", "train_num_updates": "1177", "train_lr": "0.00015", "train_gnorm": "19.879", "train_loss_scale": "32", "train_train_wall": "1095", "train_gb_free": "7", "train_wall": "3428"}
+[2026-12-17 06:51:03,193][fairseq.tasks.fairseq_task][INFO] - can_reuse_epoch_itr = True
+[2026-12-17 06:51:04,408][fairseq.data.iterators][INFO] - grouped total_num_itrs = 393
+[2026-12-17 06:51:04,506][fairseq.trainer][INFO] - begin training epoch 4
+[2026-12-17 06:51:04,507][fairseq_cli.train][INFO] - Start iterating over samples
+[2026-12-17 06:52:18,809][train_inner][INFO] - {"epoch": 4, "update": 3.059, "loss": "33.219", "nll_loss": "0.273", "total": "749.38", "n_correct": "736.86", "ppl": "1.21", "accuracy": "98.329", "wps": "262.6", "ups": "0.35", "wpb": "749.4", "bsz": "34.9", "num_updates": "1200", "lr": "0.00015", "gnorm": "21.418", "loss_scale": "32", "train_wall": "139", "gb_free": "7.1", "wall": "3504"}
+[2026-12-17 06:54:42,530][train_inner][INFO] - {"epoch": 4, "update": 3.186, "loss": "35.822", "nll_loss": "0.279", "total": "764.06", "n_correct": "750.96", "ppl": "1.21", "accuracy": "98.285", "wps": "265.8", "ups": "0.35", "wpb": "764.1", "bsz": "33", "num_updates": "1250", "lr": "0.000143957", "gnorm": "22.273", "loss_scale": "32", "train_wall": "143", "gb_free": "7.1", "wall": "3648"}
+[2026-12-17 06:57:01,690][train_inner][INFO] - {"epoch": 4, "update": 3.313, "loss": "33.218", "nll_loss": "0.259", "total": "783", "n_correct": "772.6", "ppl": "1.2", "accuracy": "98.672", "wps": "281.3", "ups": "0.36", "wpb": "783", "bsz": "36.1", "num_updates": "1300", "lr": "0.000138158", "gnorm": "17.821", "loss_scale": "32", "train_wall": "138", "gb_free": "7", "wall": "3787"}
+[2026-12-17 06:59:10,231][train_inner][INFO] - {"epoch": 4, "update": 3.44, "loss": "33.051", "nll_loss": "0.254", "total": "746.4", "n_correct": "737.06", "ppl": "1.19", "accuracy": "98.749", "wps": "290.3", "ups": "0.39", "wpb": "746.4", "bsz": "34.4", "num_updates": "1350", "lr": "0.000132593", "gnorm": "17.474", "loss_scale": "32", "train_wall": "128", "gb_free": "7", "wall": "3915"}
+[2026-12-17 07:01:27,541][train_inner][INFO] - {"epoch": 4, "update": 3.567, "loss": "32.869", "nll_loss": "0.259", "total": "755.28", "n_correct": "745.26", "ppl": "1.2", "accuracy": "98.673", "wps": "275", "ups": "0.36", "wpb": "755.3", "bsz": "35.1", "num_updates": "1400", "lr": "0.000127251", "gnorm": "16.147", "loss_scale": "32", "train_wall": "137", "gb_free": "6.9", "wall": "4053"}
+[2026-12-17 07:03:52,858][train_inner][INFO] - {"epoch": 4, "update": 3.695, "loss": "35.352", "nll_loss": "0.25", "total": "772.1", "n_correct": "762.86", "ppl": "1.19", "accuracy": "98.803", "wps": "265.7", "ups": "0.34", "wpb": "772.1", "bsz": "33.2", "num_updates": "1450", "lr": "0.000122125", "gnorm": "15.735", "loss_scale": "32", "train_wall": "145", "gb_free": "6.9", "wall": "4198"}
+[2026-12-17 07:06:17,146][train_inner][INFO] - {"epoch": 4, "update": 3.822, "loss": "33.968", "nll_loss": "0.259", "total": "769.28", "n_correct": "758.64", "ppl": "1.2", "accuracy": "98.617", "wps": "266.6", "ups": "0.35", "wpb": "769.3", "bsz": "34.6", "num_updates": "1500", "lr": "0.000117206", "gnorm": "15.798", "loss_scale": "32", "train_wall": "144", "gb_free": "6.8", "wall": "4342"}
+[2026-12-17 07:08:40,484][train_inner][INFO] - {"epoch": 4, "update": 3.949, "loss": "32.43", "nll_loss": "0.27", "total": "764.9", "n_correct": "753.14", "ppl": "1.21", "accuracy": "98.463", "wps": "266.8", "ups": "0.35", "wpb": "764.9", "bsz": "36.2", "num_updates": "1550", "lr": "0.000112484", "gnorm": "15.898", "loss_scale": "32", "train_wall": "143", "gb_free": "6.9", "wall": "4486"}
+[2026-12-17 07:09:28,705][fairseq_cli.train][INFO] - begin validation on "valid" subset
+[2026-12-17 07:09:28,706][fairseq.tasks.fairseq_task][INFO] - can_reuse_epoch_itr = True
+[2026-12-17 07:09:39,974][valid][INFO] - {"epoch": 4, "valid_loss": "29.786", "valid_nll_loss": "0.915", "valid_total": "176.643", "valid_n_correct": "156.964", "valid_ppl": "1.89", "valid_accuracy": "88.86", "valid_wps": "658.1", "valid_wpb": "176.6", "valid_bsz": "12.2", "valid_num_updates": "1570", "valid_best_accuracy": "88.86"}
+[2026-12-17 07:09:39,975][fairseq.checkpoint_utils][INFO] - Preparing to save checkpoint for epoch 4 @ 1570 updates
+[2026-12-17 07:09:39,976][fairseq.trainer][INFO] - Saving checkpoint to /tmp/exp_v4/train_30hal_v4_1_AV_noisy/checkpoints/checkpoint_best.pt
+[2026-12-17 07:09:52,305][fairseq.trainer][INFO] - Finished saving checkpoint to /tmp/exp_v4/train_30hal_v4_1_AV_noisy/checkpoints/checkpoint_best.pt
+[2026-12-17 07:09:54,619][fairseq.checkpoint_utils][INFO] - Saved checkpoint /tmp/exp_v4/train_30hal_v4_1_AV_noisy/checkpoints/checkpoint_best.pt (epoch 4 @ 1570 updates, score 88.86) (writing took 14.643613262916915 seconds)
+[2026-12-17 07:09:54,619][fairseq_cli.train][INFO] - end of epoch 4 (average epoch stats below)
+[2026-12-17 07:09:54,620][train][INFO] - {"epoch": 4, "train_loss": "33.632", "train_nll_loss": "0.262", "train_total": "762.847", "train_n_correct": "752.13", "train_ppl": "1.2", "train_accuracy": "98.595", "train_wps": "265", "train_ups": "0.35", "train_wpb": "762.8", "train_bsz": "34.7", "train_num_updates": "1570", "train_lr": "0.000110649", "train_gnorm": "17.582", "train_loss_scale": "32", "train_train_wall": "1097", "train_gb_free": "6.8", "train_wall": "4560"}
+[2026-12-17 07:09:54,649][fairseq.tasks.fairseq_task][INFO] - can_reuse_epoch_itr = True
+[2026-12-17 07:09:55,308][fairseq.data.iterators][INFO] - grouped total_num_itrs = 393
+[2026-12-17 07:09:55,313][fairseq.trainer][INFO] - begin training epoch 5
+[2026-12-17 07:09:55,313][fairseq_cli.train][INFO] - Start iterating over samples
+[2026-12-17 07:11:26,289][train_inner][INFO] - {"epoch": 5, "update": 4.076, "loss": "31.836", "nll_loss": "0.245", "total": "751.5", "n_correct": "743.22", "ppl": "1.19", "accuracy": "98.898", "wps": "226.6", "ups": "0.3", "wpb": "751.5", "bsz": "35.7", "num_updates": "1600", "lr": "0.000107953", "gnorm": "16.367", "loss_scale": "32", "train_wall": "137", "gb_free": "6.8", "wall": "4652"}
+[2026-12-17 07:13:45,180][train_inner][INFO] - {"epoch": 5, "update": 4.204, "loss": "33.504", "nll_loss": "0.244", "total": "768.96", "n_correct": "760.82", "ppl": "1.18", "accuracy": "98.941", "wps": "276.8", "ups": "0.36", "wpb": "769", "bsz": "34.7", "num_updates": "1650", "lr": "0.000103604", "gnorm": "14.831", "loss_scale": "32", "train_wall": "138", "gb_free": "6.9", "wall": "4790"}
+[2026-12-17 07:15:51,193][train_inner][INFO] - {"epoch": 5, "update": 4.331, "loss": "32.587", "nll_loss": "0.252", "total": "760.74", "n_correct": "751.2", "ppl": "1.19", "accuracy": "98.746", "wps": "301.9", "ups": "0.4", "wpb": "760.7", "bsz": "35.5", "num_updates": "1700", "lr": "9.94305e-05", "gnorm": "14.639", "loss_scale": "32", "train_wall": "125", "gb_free": "6.7", "wall": "4916"}
+[2026-12-17 07:18:00,527][train_inner][INFO] - {"epoch": 5, "update": 4.458, "loss": "34.368", "nll_loss": "0.241", "total": "747.78", "n_correct": "739.92", "ppl": "1.18", "accuracy": "98.949", "wps": "289.1", "ups": "0.39", "wpb": "747.8", "bsz": "32.8", "num_updates": "1750", "lr": "9.54251e-05", "gnorm": "15.479", "loss_scale": "32", "train_wall": "129", "gb_free": "6.7", "wall": "5046"}
+[2026-12-17 07:20:08,156][train_inner][INFO] - {"epoch": 5, "update": 4.585, "loss": "32.089", "nll_loss": "0.239", "total": "766.66", "n_correct": "758.76", "ppl": "1.18", "accuracy": "98.97", "wps": "300.3", "ups": "0.39", "wpb": "766.7", "bsz": "36", "num_updates": "1800", "lr": "9.1581e-05", "gnorm": "16.176", "loss_scale": "32", "train_wall": "127", "gb_free": "6.9", "wall": "5173"}
+[2026-12-17 07:22:31,040][train_inner][INFO] - {"epoch": 5, "update": 4.712, "loss": "32.671", "nll_loss": "0.246", "total": "758.7", "n_correct": "749.74", "ppl": "1.19", "accuracy": "98.819", "wps": "265.5", "ups": "0.35", "wpb": "758.7", "bsz": "35.1", "num_updates": "1850", "lr": "8.78918e-05", "gnorm": "21.187", "loss_scale": "32", "train_wall": "142", "gb_free": "6.8", "wall": "5316"}
+[2026-12-17 07:24:54,853][train_inner][INFO] - {"epoch": 5, "update": 4.84, "loss": "33.612", "nll_loss": "0.238", "total": "771.84", "n_correct": "763.96", "ppl": "1.18", "accuracy": "98.979", "wps": "268.3", "ups": "0.35", "wpb": "771.8", "bsz": "34.5", "num_updates": "1900", "lr": "8.43512e-05", "gnorm": "18.127", "loss_scale": "32", "train_wall": "143", "gb_free": "6.8", "wall": "5460"}
+[2026-12-17 07:27:17,729][train_inner][INFO] - {"epoch": 5, "update": 4.967, "loss": "34.778", "nll_loss": "0.244", "total": "766.44", "n_correct": "757.86", "ppl": "1.18", "accuracy": "98.881", "wps": "268.2", "ups": "0.35", "wpb": "766.4", "bsz": "33.3", "num_updates": "1950", "lr": "8.09532e-05", "gnorm": "13.978", "loss_scale": "32", "train_wall": "142", "gb_free": "7.2", "wall": "5603"}
+[2026-12-17 07:27:45,098][fairseq_cli.train][INFO] - end of epoch 5 (average epoch stats below)
+[2026-12-17 07:27:45,099][train][INFO] - {"epoch": 5, "train_loss": "33.194", "train_nll_loss": "0.243", "train_total": "762.768", "train_n_correct": "754.463", "train_ppl": "1.18", "train_accuracy": "98.911", "train_wps": "280", "train_ups": "0.37", "train_wpb": "762.8", "train_bsz": "34.7", "train_num_updates": "1963", "train_lr": "8.00924e-05", "train_gnorm": "16.113", "train_loss_scale": "32", "train_train_wall": "1063", "train_gb_free": "6.9", "train_wall": "5630"}
+[2026-12-17 07:27:45,115][fairseq.tasks.fairseq_task][INFO] - can_reuse_epoch_itr = True
+[2026-12-17 07:27:46,510][fairseq.data.iterators][INFO] - grouped total_num_itrs = 393
+[2026-12-17 07:27:46,605][fairseq.trainer][INFO] - begin training epoch 6
+[2026-12-17 07:27:46,605][fairseq_cli.train][INFO] - Start iterating over samples
+[2026-12-17 07:29:38,621][train_inner][INFO] - {"epoch": 6, "update": 5.094, "loss": "33.298", "nll_loss": "0.229", "total": "762.56", "n_correct": "756.5", "ppl": "1.17", "accuracy": "99.205", "wps": "270.6", "ups": "0.35", "wpb": "762.6", "bsz": "34.2", "num_updates": "2000", "lr": "7.76921e-05", "gnorm": "12.86", "loss_scale": "32", "train_wall": "136", "gb_free": "6.8", "wall": "5744"}
+[2026-12-17 07:31:51,573][train_inner][INFO] - {"epoch": 6, "update": 5.221, "loss": "32.897", "nll_loss": "0.225", "total": "763.2", "n_correct": "757.3", "ppl": "1.17", "accuracy": "99.227", "wps": "287", "ups": "0.38", "wpb": "763.2", "bsz": "34.6", "num_updates": "2050", "lr": "7.45624e-05", "gnorm": "17.428", "loss_scale": "32", "train_wall": "132", "gb_free": "6.7", "wall": "5877"}
+[2026-12-17 07:34:04,668][train_inner][INFO] - {"epoch": 6, "update": 5.349, "loss": "32.731", "nll_loss": "0.227", "total": "741.9", "n_correct": "735.8", "ppl": "1.17", "accuracy": "99.178", "wps": "278.7", "ups": "0.38", "wpb": "741.9", "bsz": "33.8", "num_updates": "2100", "lr": "7.15587e-05", "gnorm": "16.993", "loss_scale": "32", "train_wall": "132", "gb_free": "6.8", "wall": "6010"}
+[2026-12-17 07:36:17,476][train_inner][INFO] - {"epoch": 6, "update": 5.476, "loss": "33.646", "nll_loss": "0.236", "total": "770.66", "n_correct": "763.4", "ppl": "1.18", "accuracy": "99.058", "wps": "290.1", "ups": "0.38", "wpb": "770.7", "bsz": "34.3", "num_updates": "2150", "lr": "6.86761e-05", "gnorm": "18.139", "loss_scale": "32", "train_wall": "132", "gb_free": "6.7", "wall": "6143"}
+[2026-12-17 07:38:21,055][train_inner][INFO] - {"epoch": 6, "update": 5.603, "loss": "33.581", "nll_loss": "0.229", "total": "767.52", "n_correct": "761.04", "ppl": "1.17", "accuracy": "99.156", "wps": "310.5", "ups": "0.4", "wpb": "767.5", "bsz": "34.2", "num_updates": "2200", "lr": "6.59096e-05", "gnorm": "13.74", "loss_scale": "32", "train_wall": "123", "gb_free": "6.9", "wall": "6266"}
+[2026-12-17 07:40:26,638][train_inner][INFO] - {"epoch": 6, "update": 5.73, "loss": "31.629", "nll_loss": "0.231", "total": "768", "n_correct": "761.06", "ppl": "1.17", "accuracy": "99.096", "wps": "305.8", "ups": "0.4", "wpb": "768", "bsz": "36.3", "num_updates": "2250", "lr": "6.32545e-05", "gnorm": "12.618", "loss_scale": "32", "train_wall": "125", "gb_free": "6.9", "wall": "6392"}
+[2026-12-17 07:42:33,941][train_inner][INFO] - {"epoch": 6, "update": 5.858, "loss": "31.016", "nll_loss": "0.216", "total": "762.62", "n_correct": "757.9", "ppl": "1.16", "accuracy": "99.381", "wps": "299.5", "ups": "0.39", "wpb": "762.6", "bsz": "36.4", "num_updates": "2300", "lr": "6.07063e-05", "gnorm": "12.604", "loss_scale": "32", "train_wall": "127", "gb_free": "6.9", "wall": "6519"}
+[2026-12-17 07:44:53,398][train_inner][INFO] - {"epoch": 6, "update": 5.985, "loss": "33.616", "nll_loss": "0.227", "total": "768.88", "n_correct": "762.98", "ppl": "1.17", "accuracy": "99.233", "wps": "275.7", "ups": "0.36", "wpb": "768.9", "bsz": "34.1", "num_updates": "2350", "lr": "5.82609e-05", "gnorm": "17.15", "loss_scale": "32", "train_wall": "139", "gb_free": "7.4", "wall": "6659"}
+[2026-12-17 07:45:01,653][fairseq_cli.train][INFO] - begin validation on "valid" subset
+[2026-12-17 07:45:01,655][fairseq.tasks.fairseq_task][INFO] - can_reuse_epoch_itr = True
+[2026-12-17 07:45:13,003][valid][INFO] - {"epoch": 6, "valid_loss": "29.627", "valid_nll_loss": "0.906", "valid_total": "176.643", "valid_n_correct": "156.821", "valid_ppl": "1.87", "valid_accuracy": "88.779", "valid_wps": "637.6", "valid_wpb": "176.6", "valid_bsz": "12.2", "valid_num_updates": "2356", "valid_best_accuracy": "88.86"}
+[2026-12-17 07:45:13,004][fairseq.checkpoint_utils][INFO] - Preparing to save checkpoint for epoch 6 @ 2356 updates
+[2026-12-17 07:45:13,006][fairseq.trainer][INFO] - Saving checkpoint to /tmp/exp_v4/train_30hal_v4_1_AV_noisy/checkpoints/checkpoint_last.pt
+[2026-12-17 07:45:26,276][fairseq.trainer][INFO] - Finished saving checkpoint to /tmp/exp_v4/train_30hal_v4_1_AV_noisy/checkpoints/checkpoint_last.pt
+[2026-12-17 07:45:26,524][fairseq.checkpoint_utils][INFO] - Saved checkpoint /tmp/exp_v4/train_30hal_v4_1_AV_noisy/checkpoints/checkpoint_last.pt (epoch 6 @ 2356 updates, score 88.779) (writing took 13.51993686298374 seconds)
+[2026-12-17 07:45:26,525][fairseq_cli.train][INFO] - end of epoch 6 (average epoch stats below)
+[2026-12-17 07:45:26,527][train][INFO] - {"epoch": 6, "train_loss": "32.786", "train_nll_loss": "0.227", "train_total": "762.827", "train_n_correct": "756.743", "train_ppl": "1.17", "train_accuracy": "99.202", "train_wps": "282.4", "train_ups": "0.37", "train_wpb": "762.8", "train_bsz": "34.7", "train_num_updates": "2356", "train_lr": "5.79741e-05", "train_gnorm": "15.169", "train_loss_scale": "32", "train_train_wall": "1028", "train_gb_free": "7.1", "train_wall": "6692"}
+[2026-12-17 07:45:26,538][fairseq.tasks.fairseq_task][INFO] - can_reuse_epoch_itr = True
+[2026-12-17 07:45:27,111][fairseq.data.iterators][INFO] - grouped total_num_itrs = 393
+[2026-12-17 07:45:27,204][fairseq.trainer][INFO] - begin training epoch 7
+[2026-12-17 07:45:27,205][fairseq_cli.train][INFO] - Start iterating over samples
+[2026-12-17 07:45:46,098][fairseq.trainer][INFO] - NOTE: gradient overflow detected, ignoring gradient, setting loss scale to: 16.0
+[2026-12-17 07:47:44,984][train_inner][INFO] - {"epoch": 7, "update": 6.115, "loss": "34.273", "nll_loss": "0.221", "total": "774.28", "n_correct": "768.98", "ppl": "1.17", "accuracy": "99.315", "wps": "225.6", "ups": "0.29", "wpb": "774.3", "bsz": "33.5", "num_updates": "2400", "lr": "5.59139e-05", "gnorm": "11.266", "loss_scale": "16", "train_wall": "144", "gb_free": "6.8", "wall": "6830"}
+[2026-12-17 07:50:10,624][train_inner][INFO] - {"epoch": 7, "update": 6.242, "loss": "32.217", "nll_loss": "0.216", "total": "773.52", "n_correct": "768.5", "ppl": "1.16", "accuracy": "99.351", "wps": "265.6", "ups": "0.34", "wpb": "773.5", "bsz": "35.5", "num_updates": "2450", "lr": "5.36615e-05", "gnorm": "11.299", "loss_scale": "16", "train_wall": "145", "gb_free": "6.9", "wall": "6976"}
+[2026-12-17 07:52:31,633][train_inner][INFO] - {"epoch": 7, "update": 6.369, "loss": "31.547", "nll_loss": "0.217", "total": "751.82", "n_correct": "747.58", "ppl": "1.16", "accuracy": "99.436", "wps": "266.6", "ups": "0.35", "wpb": "751.8", "bsz": "35.3", "num_updates": "2500", "lr": "5.14998e-05", "gnorm": "11.153", "loss_scale": "16", "train_wall": "140", "gb_free": "7", "wall": "7117"}
+[2026-12-17 07:54:55,707][train_inner][INFO] - {"epoch": 7, "update": 6.496, "loss": "31.066", "nll_loss": "0.213", "total": "754.18", "n_correct": "749.9", "ppl": "1.16", "accuracy": "99.432", "wps": "261.7", "ups": "0.35", "wpb": "754.2", "bsz": "35.8", "num_updates": "2550", "lr": "4.94252e-05", "gnorm": "11.402", "loss_scale": "16", "train_wall": "143", "gb_free": "6.8", "wall": "7261"}
+[2026-12-17 07:57:19,155][train_inner][INFO] - {"epoch": 7, "update": 6.623, "loss": "32.376", "nll_loss": "0.22", "total": "776.56", "n_correct": "770.7", "ppl": "1.17", "accuracy": "99.245", "wps": "270.7", "ups": "0.35", "wpb": "776.6", "bsz": "35.6", "num_updates": "2600", "lr": "4.74342e-05", "gnorm": "10.719", "loss_scale": "16", "train_wall": "143", "gb_free": "7", "wall": "7404"}
+[2026-12-17 07:59:40,932][train_inner][INFO] - {"epoch": 7, "update": 6.751, "loss": "32.184", "nll_loss": "0.212", "total": "748.66", "n_correct": "744.62", "ppl": "1.16", "accuracy": "99.46", "wps": "264", "ups": "0.35", "wpb": "748.7", "bsz": "34.3", "num_updates": "2650", "lr": "4.55233e-05", "gnorm": "11.062", "loss_scale": "16", "train_wall": "141", "gb_free": "6.8", "wall": "7546"}
+[2026-12-17 08:02:01,466][train_inner][INFO] - {"epoch": 7, "update": 6.878, "loss": "34.414", "nll_loss": "0.213", "total": "752.28", "n_correct": "748.24", "ppl": "1.16", "accuracy": "99.463", "wps": "267.7", "ups": "0.36", "wpb": "752.3", "bsz": "32.3", "num_updates": "2700", "lr": "4.36895e-05", "gnorm": "13.743", "loss_scale": "16", "train_wall": "140", "gb_free": "6.6", "wall": "7687"}
+[2026-12-17 08:04:08,812][fairseq_cli.train][INFO] - end of epoch 7 (average epoch stats below)
+[2026-12-17 08:04:08,813][train][INFO] - {"epoch": 7, "train_loss": "32.474", "train_nll_loss": "0.216", "train_total": "762.528", "train_n_correct": "757.875", "train_ppl": "1.16", "train_accuracy": "99.39", "train_wps": "266.3", "train_ups": "0.35", "train_wpb": "762.5", "train_bsz": "34.7", "train_num_updates": "2748", "train_lr": "4.19985e-05", "train_gnorm": "11.454", "train_loss_scale": "16", "train_train_wall": "1115", "train_gb_free": "6.8", "train_wall": "7814"}
+[2026-12-17 08:04:08,823][fairseq.tasks.fairseq_task][INFO] - can_reuse_epoch_itr = True
+[2026-12-17 08:04:10,008][fairseq.data.iterators][INFO] - grouped total_num_itrs = 393
+[2026-12-17 08:04:10,104][fairseq.trainer][INFO] - begin training epoch 8
+[2026-12-17 08:04:10,105][fairseq_cli.train][INFO] - Start iterating over samples
+[2026-12-17 08:04:24,228][train_inner][INFO] - {"epoch": 8, "update": 7.005, "loss": "32.2", "nll_loss": "0.215", "total": "761.4", "n_correct": "757.06", "ppl": "1.16", "accuracy": "99.43", "wps": "266.7", "ups": "0.35", "wpb": "761.4", "bsz": "34.9", "num_updates": "2750", "lr": "4.19295e-05", "gnorm": "11.063", "loss_scale": "16", "train_wall": "139", "gb_free": "6.8", "wall": "7829"}
+[2026-12-17 08:06:46,251][train_inner][INFO] - {"epoch": 8, "update": 7.132, "loss": "32.729", "nll_loss": "0.212", "total": "752.58", "n_correct": "748.36", "ppl": "1.16", "accuracy": "99.439", "wps": "265", "ups": "0.35", "wpb": "752.6", "bsz": "33.9", "num_updates": "2800", "lr": "4.02404e-05", "gnorm": "12.225", "loss_scale": "16", "train_wall": "141", "gb_free": "7", "wall": "7971"}
+[2026-12-17 08:09:09,488][train_inner][INFO] - {"epoch": 8, "update": 7.26, "loss": "32.565", "nll_loss": "0.216", "total": "765.26", "n_correct": "760.2", "ppl": "1.16", "accuracy": "99.339", "wps": "267.1", "ups": "0.35", "wpb": "765.3", "bsz": "34.7", "num_updates": "2850", "lr": "3.86194e-05", "gnorm": "10.036", "loss_scale": "16", "train_wall": "143", "gb_free": "7", "wall": "8115"}
+[2026-12-17 08:11:33,401][train_inner][INFO] - {"epoch": 8, "update": 7.387, "loss": "31.64", "nll_loss": "0.211", "total": "780.98", "n_correct": "776.72", "ppl": "1.16", "accuracy": "99.455", "wps": "271.3", "ups": "0.35", "wpb": "781", "bsz": "36.3", "num_updates": "2900", "lr": "3.70637e-05", "gnorm": "17.547", "loss_scale": "16", "train_wall": "143", "gb_free": "6.9", "wall": "8259"}
+[2026-12-17 08:13:58,438][train_inner][INFO] - {"epoch": 8, "update": 7.514, "loss": "33.693", "nll_loss": "0.21", "total": "769.06", "n_correct": "765.26", "ppl": "1.16", "accuracy": "99.506", "wps": "265.1", "ups": "0.34", "wpb": "769.1", "bsz": "33.6", "num_updates": "2950", "lr": "3.55706e-05", "gnorm": "12.03", "loss_scale": "16", "train_wall": "144", "gb_free": "6.8", "wall": "8404"}
+[2026-12-17 08:16:22,976][train_inner][INFO] - {"epoch": 8, "update": 7.641, "loss": "32.277", "nll_loss": "0.211", "total": "766.74", "n_correct": "762.88", "ppl": "1.16", "accuracy": "99.497", "wps": "265.2", "ups": "0.35", "wpb": "766.7", "bsz": "35", "num_updates": "3000", "lr": "3.41377e-05", "gnorm": "10.733", "loss_scale": "16", "train_wall": "144", "gb_free": "6.9", "wall": "8548"}
+[2026-12-17 08:18:48,080][train_inner][INFO] - {"epoch": 8, "update": 7.768, "loss": "33.705", "nll_loss": "0.21", "total": "762.74", "n_correct": "758.84", "ppl": "1.16", "accuracy": "99.489", "wps": "262.8", "ups": "0.34", "wpb": "762.7", "bsz": "33.3", "num_updates": "3050", "lr": "3.27625e-05", "gnorm": "10.948", "loss_scale": "16", "train_wall": "144", "gb_free": "6.9", "wall": "8693"}
+[2026-12-17 08:21:11,700][train_inner][INFO] - {"epoch": 8, "update": 7.896, "loss": "29.905", "nll_loss": "0.21", "total": "747.16", "n_correct": "743.5", "ppl": "1.16", "accuracy": "99.51", "wps": "260.1", "ups": "0.35", "wpb": "747.2", "bsz": "36.7", "num_updates": "3100", "lr": "3.14427e-05", "gnorm": "14.444", "loss_scale": "16", "train_wall": "143", "gb_free": "7", "wall": "8837"}
+[2026-12-17 08:22:59,470][fairseq_cli.train][INFO] - begin validation on "valid" subset
+[2026-12-17 08:22:59,472][fairseq.tasks.fairseq_task][INFO] - can_reuse_epoch_itr = True
+[2026-12-17 08:23:09,513][valid][INFO] - {"epoch": 8, "valid_loss": "29.356", "valid_nll_loss": "0.893", "valid_total": "176.643", "valid_n_correct": "157.286", "valid_ppl": "1.86", "valid_accuracy": "89.042", "valid_wps": "748.6", "valid_wpb": "176.6", "valid_bsz": "12.2", "valid_num_updates": "3141", "valid_best_accuracy": "89.042"}
+[2026-12-17 08:23:09,514][fairseq.checkpoint_utils][INFO] - Preparing to save checkpoint for epoch 8 @ 3141 updates
+[2026-12-17 08:23:09,516][fairseq.trainer][INFO] - Saving checkpoint to /tmp/exp_v4/train_30hal_v4_1_AV_noisy/checkpoints/checkpoint_best.pt
+[2026-12-17 08:23:22,840][fairseq.trainer][INFO] - Finished saving checkpoint to /tmp/exp_v4/train_30hal_v4_1_AV_noisy/checkpoints/checkpoint_best.pt
+[2026-12-17 08:23:25,700][fairseq.checkpoint_utils][INFO] - Saved checkpoint /tmp/exp_v4/train_30hal_v4_1_AV_noisy/checkpoints/checkpoint_best.pt (epoch 8 @ 3141 updates, score 89.042) (writing took 16.186080145998858 seconds)
+[2026-12-17 08:23:25,702][fairseq_cli.train][INFO] - end of epoch 8 (average epoch stats below)
+[2026-12-17 08:23:25,703][train][INFO] - {"epoch": 8, "train_loss": "32.37", "train_nll_loss": "0.211", "train_total": "762.855", "train_n_correct": "758.705", "train_ppl": "1.16", "train_accuracy": "99.456", "train_wps": "259.1", "train_ups": "0.34", "train_wpb": "762.9", "train_bsz": "34.7", "train_num_updates": "3141", "train_lr": "3.04002e-05", "train_gnorm": "12.764", "train_loss_scale": "16", "train_train_wall": "1122", "train_gb_free": "6.9", "train_wall": "8971"}
+[2026-12-17 08:23:25,709][fairseq.tasks.fairseq_task][INFO] - can_reuse_epoch_itr = True
+[2026-12-17 08:23:26,107][fairseq.data.iterators][INFO] - grouped total_num_itrs = 393
+[2026-12-17 08:23:26,111][fairseq.trainer][INFO] - begin training epoch 9
+[2026-12-17 08:23:26,112][fairseq_cli.train][INFO] - Start iterating over samples
+[2026-12-17 08:23:56,226][train_inner][INFO] - {"epoch": 9, "update": 8.023, "loss": "32.943", "nll_loss": "0.212", "total": "760.6", "n_correct": "756.04", "ppl": "1.16", "accuracy": "99.4", "wps": "231.1", "ups": "0.3", "wpb": "760.6", "bsz": "34", "num_updates": "3150", "lr": "3.01761e-05", "gnorm": "14.195", "loss_scale": "16", "train_wall": "136", "gb_free": "6.8", "wall": "9001"}
+[2026-12-17 08:26:19,931][train_inner][INFO] - {"epoch": 9, "update": 8.15, "loss": "32.97", "nll_loss": "0.206", "total": "756.32", "n_correct": "752.66", "ppl": "1.15", "accuracy": "99.516", "wps": "263.2", "ups": "0.35", "wpb": "756.3", "bsz": "33.6", "num_updates": "3200", "lr": "2.89605e-05", "gnorm": "14.868", "loss_scale": "16", "train_wall": "143", "gb_free": "7", "wall": "9145"}
+[2026-12-17 08:28:45,332][train_inner][INFO] - {"epoch": 9, "update": 8.277, "loss": "31.574", "nll_loss": "0.209", "total": "766.48", "n_correct": "762.9", "ppl": "1.16", "accuracy": "99.533", "wps": "263.6", "ups": "0.34", "wpb": "766.5", "bsz": "35.6", "num_updates": "3250", "lr": "2.77938e-05", "gnorm": "12.557", "loss_scale": "16", "train_wall": "145", "gb_free": "7.3", "wall": "9291"}
+[2026-12-17 08:31:09,832][train_inner][INFO] - {"epoch": 9, "update": 8.405, "loss": "31.983", "nll_loss": "0.206", "total": "763.58", "n_correct": "760.06", "ppl": "1.15", "accuracy": "99.539", "wps": "264.2", "ups": "0.35", "wpb": "763.6", "bsz": "35", "num_updates": "3300", "lr": "2.66742e-05", "gnorm": "10.373", "loss_scale": "16", "train_wall": "144", "gb_free": "6.9", "wall": "9435"}
+[2026-12-17 08:33:30,798][train_inner][INFO] - {"epoch": 9, "update": 8.532, "loss": "31.093", "nll_loss": "0.21", "total": "764.54", "n_correct": "760.66", "ppl": "1.16", "accuracy": "99.493", "wps": "271.2", "ups": "0.35", "wpb": "764.5", "bsz": "36.2", "num_updates": "3350", "lr": "2.55997e-05", "gnorm": "12.797", "loss_scale": "16", "train_wall": "140", "gb_free": "7", "wall": "9576"}
+[2026-12-17 08:35:52,298][train_inner][INFO] - {"epoch": 9, "update": 8.659, "loss": "31.425", "nll_loss": "0.202", "total": "761.88", "n_correct": "759.12", "ppl": "1.15", "accuracy": "99.638", "wps": "269.2", "ups": "0.35", "wpb": "761.9", "bsz": "35.4", "num_updates": "3400", "lr": "2.45684e-05", "gnorm": "9.311", "loss_scale": "16", "train_wall": "141", "gb_free": "7", "wall": "9718"}
+[2026-12-17 08:38:15,563][train_inner][INFO] - {"epoch": 9, "update": 8.786, "loss": "31.842", "nll_loss": "0.206", "total": "764.62", "n_correct": "761.06", "ppl": "1.15", "accuracy": "99.534", "wps": "266.9", "ups": "0.35", "wpb": "764.6", "bsz": "35.2", "num_updates": "3450", "lr": "2.35787e-05", "gnorm": "19.669", "loss_scale": "16", "train_wall": "143", "gb_free": "6.8", "wall": "9861"}
+[2026-12-17 08:40:37,503][train_inner][INFO] - {"epoch": 9, "update": 8.913, "loss": "33.193", "nll_loss": "0.205", "total": "766.26", "n_correct": "763.42", "ppl": "1.15", "accuracy": "99.629", "wps": "269.9", "ups": "0.35", "wpb": "766.3", "bsz": "33.8", "num_updates": "3500", "lr": "2.26289e-05", "gnorm": "9.1", "loss_scale": "16", "train_wall": "141", "gb_free": "6.8", "wall": "10003"}
+[2026-12-17 08:42:03,172][fairseq_cli.train][INFO] - end of epoch 9 (average epoch stats below)
+[2026-12-17 08:42:03,173][train][INFO] - {"epoch": 9, "train_loss": "32.241", "train_nll_loss": "0.207", "train_total": "762.608", "train_n_correct": "759.074", "train_ppl": "1.15", "train_accuracy": "99.537", "train_wps": "268.2", "train_ups": "0.35", "train_wpb": "762.6", "train_bsz": "34.7", "train_num_updates": "3534", "train_lr": "2.20049e-05", "train_gnorm": "12.491", "train_loss_scale": "16", "train_train_wall": "1110", "train_gb_free": "6.7", "train_wall": "10088"}
+[2026-12-17 08:42:03,178][fairseq.tasks.fairseq_task][INFO] - can_reuse_epoch_itr = True
+[2026-12-17 08:42:04,308][fairseq.data.iterators][INFO] - grouped total_num_itrs = 393
+[2026-12-17 08:42:04,405][fairseq.trainer][INFO] - begin training epoch 10
+[2026-12-17 08:42:04,406][fairseq_cli.train][INFO] - Start iterating over samples
+[2026-12-17 08:42:57,751][train_inner][INFO] - {"epoch": 10, "update": 9.041, "loss": "32.951", "nll_loss": "0.208", "total": "746.4", "n_correct": "742.58", "ppl": "1.15", "accuracy": "99.488", "wps": "266.1", "ups": "0.36", "wpb": "746.4", "bsz": "33.2", "num_updates": "3550", "lr": "2.17173e-05", "gnorm": "9.676", "loss_scale": "16", "train_wall": "136", "gb_free": "7.3", "wall": "10143"}
+[2026-12-17 08:45:17,451][train_inner][INFO] - {"epoch": 10, "update": 9.168, "loss": "31.859", "nll_loss": "0.207", "total": "775.22", "n_correct": "771.52", "ppl": "1.15", "accuracy": "99.523", "wps": "277.5", "ups": "0.36", "wpb": "775.2", "bsz": "35.7", "num_updates": "3600", "lr": "2.08424e-05", "gnorm": "9.381", "loss_scale": "16", "train_wall": "139", "gb_free": "7.2", "wall": "10283"}
+[2026-12-17 08:47:37,803][train_inner][INFO] - {"epoch": 10, "update": 9.295, "loss": "32.453", "nll_loss": "0.203", "total": "771.5", "n_correct": "768.4", "ppl": "1.15", "accuracy": "99.598", "wps": "274.8", "ups": "0.36", "wpb": "771.5", "bsz": "34.8", "num_updates": "3650", "lr": "2.00028e-05", "gnorm": "11.104", "loss_scale": "16", "train_wall": "140", "gb_free": "6.9", "wall": "10423"}
+[2026-12-17 08:49:58,880][train_inner][INFO] - {"epoch": 10, "update": 9.422, "loss": "33.681", "nll_loss": "0.201", "total": "755.26", "n_correct": "752.34", "ppl": "1.15", "accuracy": "99.613", "wps": "267.7", "ups": "0.35", "wpb": "755.3", "bsz": "32.8", "num_updates": "3700", "lr": "1.9197e-05", "gnorm": "11.537", "loss_scale": "16", "train_wall": "140", "gb_free": "6.9", "wall": "10564"}
+[2026-12-17 08:52:18,945][train_inner][INFO] - {"epoch": 10, "update": 9.55, "loss": "32.402", "nll_loss": "0.199", "total": "762.58", "n_correct": "759.88", "ppl": "1.15", "accuracy": "99.646", "wps": "272.2", "ups": "0.36", "wpb": "762.6", "bsz": "34.3", "num_updates": "3750", "lr": "1.84237e-05", "gnorm": "9.624", "loss_scale": "16", "train_wall": "139", "gb_free": "6.8", "wall": "10704"}
+[2026-12-17 08:54:39,468][train_inner][INFO] - {"epoch": 10, "update": 9.677, "loss": "30.898", "nll_loss": "0.199", "total": "763.28", "n_correct": "760.86", "ppl": "1.15", "accuracy": "99.683", "wps": "271.6", "ups": "0.36", "wpb": "763.3", "bsz": "36", "num_updates": "3800", "lr": "1.76815e-05", "gnorm": "8.177", "loss_scale": "16", "train_wall": "140", "gb_free": "7.1", "wall": "10845"}
+[2026-12-17 08:57:01,948][train_inner][INFO] - {"epoch": 10, "update": 9.804, "loss": "32.567", "nll_loss": "0.201", "total": "765.72", "n_correct": "763.06", "ppl": "1.15", "accuracy": "99.653", "wps": "268.7", "ups": "0.35", "wpb": "765.7", "bsz": "34.3", "num_updates": "3850", "lr": "1.69693e-05", "gnorm": "10.238", "loss_scale": "16", "train_wall": "142", "gb_free": "6.9", "wall": "10987"}
+[2026-12-17 08:59:23,928][train_inner][INFO] - {"epoch": 10, "update": 9.931, "loss": "31.907", "nll_loss": "0.208", "total": "758.52", "n_correct": "754.54", "ppl": "1.15", "accuracy": "99.475", "wps": "267.1", "ups": "0.35", "wpb": "758.5", "bsz": "34.8", "num_updates": "3900", "lr": "1.62857e-05", "gnorm": "9.48", "loss_scale": "16", "train_wall": "141", "gb_free": "6.5", "wall": "11129"}
+[2026-12-17 09:00:31,415][fairseq_cli.train][INFO] - begin validation on "valid" subset
+[2026-12-17 09:00:31,416][fairseq.tasks.fairseq_task][INFO] - can_reuse_epoch_itr = True
+[2026-12-17 09:00:40,610][valid][INFO] - {"epoch": 10, "valid_loss": "29.131", "valid_nll_loss": "0.879", "valid_total": "176.643", "valid_n_correct": "157.75", "valid_ppl": "1.84", "valid_accuracy": "89.304", "valid_wps": "733.5", "valid_wpb": "176.6", "valid_bsz": "12.2", "valid_num_updates": "3927", "valid_best_accuracy": "89.304"}
+[2026-12-17 09:00:40,616][fairseq.checkpoint_utils][INFO] - Preparing to save checkpoint for epoch 10 @ 3927 updates
+[2026-12-17 09:00:40,617][fairseq.trainer][INFO] - Saving checkpoint to /tmp/exp_v4/train_30hal_v4_1_AV_noisy/checkpoints/checkpoint_best.pt
+[2026-12-17 09:00:53,304][fairseq.trainer][INFO] - Finished saving checkpoint to /tmp/exp_v4/train_30hal_v4_1_AV_noisy/checkpoints/checkpoint_best.pt
+[2026-12-17 09:00:55,971][fairseq.checkpoint_utils][INFO] - Saved checkpoint /tmp/exp_v4/train_30hal_v4_1_AV_noisy/checkpoints/checkpoint_best.pt (epoch 10 @ 3927 updates, score 89.304) (writing took 15.35527507099323 seconds)
+[2026-12-17 09:00:55,972][fairseq_cli.train][INFO] - end of epoch 10 (average epoch stats below)
+[2026-12-17 09:00:55,973][train][INFO] - {"epoch": 10, "train_loss": "32.122", "train_nll_loss": "0.202", "train_total": "762.677", "train_n_correct": "759.682", "train_ppl": "1.15", "train_accuracy": "99.607", "train_wps": "264.6", "train_ups": "0.35", "train_wpb": "762.7", "train_bsz": "34.7", "train_num_updates": "3927", "train_lr": "1.59281e-05", "train_gnorm": "9.963", "train_loss_scale": "16", "train_train_wall": "1100", "train_gb_free": "6.7", "train_wall": "11221"}
+[2026-12-17 09:00:55,984][fairseq.tasks.fairseq_task][INFO] - can_reuse_epoch_itr = True
+[2026-12-17 09:00:56,607][fairseq.data.iterators][INFO] - grouped total_num_itrs = 393
+[2026-12-17 09:00:56,611][fairseq.trainer][INFO] - begin training epoch 11
+[2026-12-17 09:00:56,611][fairseq_cli.train][INFO] - Start iterating over samples
+[2026-12-17 09:02:06,546][train_inner][INFO] - {"epoch": 11, "update": 10.059, "loss": "31.834", "nll_loss": "0.198", "total": "761.74", "n_correct": "759.4", "ppl": "1.15", "accuracy": "99.693", "wps": "234.2", "ups": "0.31", "wpb": "761.7", "bsz": "34.9", "num_updates": "3950", "lr": "1.56296e-05", "gnorm": "10.597", "loss_scale": "16", "train_wall": "135", "gb_free": "6.6", "wall": "11292"}
+[2026-12-17 09:04:31,420][train_inner][INFO] - {"epoch": 11, "update": 10.186, "loss": "32.719", "nll_loss": "0.2", "total": "766.74", "n_correct": "764.04", "ppl": "1.15", "accuracy": "99.648", "wps": "264.6", "ups": "0.35", "wpb": "766.7", "bsz": "34.2", "num_updates": "4000", "lr": "1.5e-05", "gnorm": "8.666", "loss_scale": "16", "train_wall": "144", "gb_free": "6.8", "wall": "11437"}
+[2026-12-17 09:04:31,420][fairseq_cli.train][INFO] - Stopping training due to num_updates: 4000 >= max_update: 4000
+[2026-12-17 09:04:31,421][fairseq_cli.train][INFO] - begin validation on "valid" subset
+[2026-12-17 09:04:31,422][fairseq.tasks.fairseq_task][INFO] - can_reuse_epoch_itr = True
+[2026-12-17 09:04:40,351][valid][INFO] - {"epoch": 11, "valid_loss": "29.28", "valid_nll_loss": "0.895", "valid_total": "176.643", "valid_n_correct": "157.786", "valid_ppl": "1.86", "valid_accuracy": "89.325", "valid_wps": "733.1", "valid_wpb": "176.6", "valid_bsz": "12.2", "valid_num_updates": "4000", "valid_best_accuracy": "89.325"}
+[2026-12-17 09:04:40,353][fairseq.checkpoint_utils][INFO] - Preparing to save checkpoint for epoch 11 @ 4000 updates
+[2026-12-17 09:04:40,355][fairseq.trainer][INFO] - Saving checkpoint to /tmp/exp_v4/train_30hal_v4_1_AV_noisy/checkpoints/checkpoint_best.pt
+[2026-12-17 09:04:48,154][fairseq.trainer][INFO] - Finished saving checkpoint to /tmp/exp_v4/train_30hal_v4_1_AV_noisy/checkpoints/checkpoint_best.pt
+[2026-12-17 09:04:50,890][fairseq.checkpoint_utils][INFO] - Saved checkpoint /tmp/exp_v4/train_30hal_v4_1_AV_noisy/checkpoints/checkpoint_best.pt (epoch 11 @ 4000 updates, score 89.325) (writing took 10.536605913075618 seconds)
+[2026-12-17 09:04:50,893][fairseq_cli.train][INFO] - end of epoch 11 (average epoch stats below)
+[2026-12-17 09:04:50,894][train][INFO] - {"epoch": 11, "train_loss": "32.3", "train_nll_loss": "0.198", "train_total": "767.384", "train_n_correct": "764.89", "train_ppl": "1.15", "train_accuracy": "99.675", "train_wps": "238.5", "train_ups": "0.31", "train_wpb": "767.4", "train_bsz": "34.6", "train_num_updates": "4000", "train_lr": "1.5e-05", "train_gnorm": "8.953", "train_loss_scale": "16", "train_train_wall": "212", "train_gb_free": "6.8", "train_wall": "11456"}
+[2026-12-17 09:04:50,895][fairseq_cli.train][INFO] - done training in 11415.7 seconds

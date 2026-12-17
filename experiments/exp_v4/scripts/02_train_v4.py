@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""2-GPU RTX 4090 launcher for AV-HuBERT Method 4 Option A fine-tuning (local NVMe + ThreadedDataLoader)."""
+"""2-GPU RTX 4090 launcher for AV-HuBERT Method 4 v4.1 fine-tuning (local NVMe + ThreadedDataLoader)."""
 
 import argparse
 import os
@@ -9,9 +9,15 @@ import sys
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--run-name", default="train_30hal_v4_AV_noisy")
+    parser.add_argument("--run-name", default="train_30hal_v4_1_AV_noisy")
     parser.add_argument("--dry-run", action="store_true", help="Run 20-step verification run")
     parser.add_argument("--max-update", type=int, default=4000)
+    parser.add_argument("--video-base-shift", type=int, default=2)
+    parser.add_argument("--video-jitter-max", type=int, default=3)
+    parser.add_argument("--noise-prob", type=float, default=0.4)
+    parser.add_argument("--spec-aug-prob", type=float, default=0.2)
+    parser.add_argument("--visual-dr-prob", type=float, default=0.8)
+    parser.add_argument("--audio-gain-db", type=float, default=6.0)
     args = parser.parse_args()
 
     run_name = "dry_run" if args.dry_run else args.run_name
@@ -47,13 +53,13 @@ def main():
         "task.tokenizer_bpe_model=/workspace/spm500/spm_unigram500.model",
         "task.modalities=[audio,video]",
         "+task.noise_wav=/workspace/exp_v4/noise_local",
-        "+task.noise_prob=0.6",
+        f"+task.noise_prob={args.noise_prob}",
         "+task.noise_snr='(-5, 10)'",
-        "+task.video_base_shift=-3",
-        "+task.video_jitter_max=3",
-        "+task.visual_dr_prob=0.8",
-        "+task.spec_aug_prob=0.5",
-        "+task.audio_gain_db=6.0",
+        f"+task.video_base_shift={args.video_base_shift}",
+        f"+task.video_jitter_max={args.video_jitter_max}",
+        f"+task.visual_dr_prob={args.visual_dr_prob}",
+        f"+task.spec_aug_prob={args.spec_aug_prob}",
+        f"+task.audio_gain_db={args.audio_gain_db}",
         "model.w2v_path=/workspace/SynthAVSR/checkpoints/large_vox_iter5.pt",
         "model.freeze_finetune_updates=400",
         "checkpoint.finetune_from_model=/workspace/models/train_30hal_AV_noisy.pt",

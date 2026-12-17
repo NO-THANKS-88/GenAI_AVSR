@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Unit tests for Method 4 opt-in visual, temporal, and acoustic augmentations."""
 
+import inspect
 import os
 import sys
 import tempfile
@@ -27,7 +28,10 @@ def test_shift_video_frames():
     assert np.array_equal(neg[0], frames[3]) and np.array_equal(neg[-1], frames[-1])
     large = custom_utils.shift_video_frames(frames, -99)
     assert large.shape == frames.shape and np.array_equal(large[0], frames[-1])
-    print("[PASS] shift_video_frames")
+    # Cross-check exact equivalence with shift_roi.py convention: k=-3 (delay 3 frames) == shift=+3
+    roi_idx = np.clip(np.arange(len(frames)) - 3, 0, len(frames) - 1)
+    assert np.array_equal(pos, frames[roi_idx]), "shift_video_frames(+3) must match shift_roi(k=-3)"
+    print("[PASS] shift_video_frames (matches shift_roi.py negated sign)")
 
 
 def test_visual_domain_randomization():
@@ -49,12 +53,14 @@ def test_visual_domain_randomization():
 
 
 def test_spec_augment():
+    sig = inspect.signature(custom_utils.spec_augment_fbank)
+    assert sig.parameters["freq_mask_max"].default == 4, sig.parameters["freq_mask_max"].default
     rng = np.random.default_rng(1)
     feats = rng.normal(size=(80, 26)).astype(np.float32)
     out = custom_utils.spec_augment_fbank(feats)
     assert out.shape == feats.shape
     assert not np.isnan(out).any() and not np.isinf(out).any()
-    print("[PASS] spec_augment_fbank")
+    print("[PASS] spec_augment_fbank (default freq_mask_max=4)")
 
 
 def test_dataset_integration():
@@ -116,10 +122,10 @@ def test_dataset_integration():
             modalities=["audio", "video"],
             is_s2s=True,
             noise_fn="/workspace/exp_v4/noise/valid.tsv",
-            noise_prob=0.6,
+            noise_prob=0.4,
             noise_snr=noise_snr,
             noise_num=1,
-            video_base_shift=-3,
+            video_base_shift=2,
             video_jitter_max=3,
             visual_dr_prob=1.0,
             spec_aug_prob=1.0,
