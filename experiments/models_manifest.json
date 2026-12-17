@@ -1,0 +1,15 @@
+{
+  "models": [
+    {
+      "name": "train_30hal_v4_AV_noisy.pt",
+      "exp_id": "train_30hal_v4_AV_noisy",
+      "base_model": "train_30hal_AV_noisy.pt",
+      "nas_path": "/nfs/DGX2/Workspace/cyc/models_v4/train_30hal_v4_AV_noisy.pt",
+      "symlink_path": "/workspace/models/train_30hal_v4_AV_noisy.pt",
+      "size_bytes": 1908046156,
+      "sha256": "38d2c51e91eecfe94b622272eabcad624e50aaef7629dbe7dcdbda3c5b7619d9",
+      "git_tag": "baseline/v4-archived",
+      "notes": "4000 updates; video_base_shift=-3 (opposite sign to shift_roi.py), visual_dr=0.8, noise_prob=0.6, spec_aug=0.5"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+seg_id	vid	start	end	dur	mad_L	mad_R	f0_hz	vis_side	aud_side	agree	active_side	post_tn
+IAMEzA7WeC4_000_R	IAMEzA7WeC4	16.920	21.600	4.680	0.02682	0.06874	173.9	RIGHT	RIGHT	1	RIGHT	ihe yainca nana hiesi nosu yayo maitanʼe
+IAMEzA7WeC4_001_L	IAMEzA7WeC4	21.600	26.740	5.140	0.10472	0.04102	213.3	LEFT	LEFT	1	LEFT	ʼua zou ʼahʉya ʼaoka psoyomʼa ta hinʼi
+IAMEzA7WeC4_002_R	IAMEzA7WeC4	26.740	31.260	4.520	0.01295	0.06219	152.4	RIGHT	RIGHT	1	RIGHT	yokeoasuʼsio ta hiesi nosu yayo
+IAMEzA7WeC4_003_L	IAMEzA7WeC4	31.260	35.120	3.860	0.08413	0.01993	222.2	LEFT	LEFT	1	LEFT	aʼʉmtʉʼsio ʼaveoveoyʉ
+IAMEzA7WeC4_004_L	IAMEzA7WeC4	35.120	39.940	4.820	0.10358	0.02364	205.1	LEFT	LEFT	1	LEFT	zou homna na hiesi nosu yayo
+IAMEzA7WeC4_005_R	IAMEzA7WeC4	39.940	50.280	10.340	0.01977	0.06065	163.3	RIGHT	RIGHT	1	RIGHT	mo yonto feohno ʼeema ho maskʉ veia ueso ʼo hiesi noʼu yayo
+IAMEzA7WeC4_007_L	IAMEzA7WeC4	55.680	62.600	6.920	0.10801	0.02545	192.8	LEFT	LEFT	1	LEFT	tako hafa ʼo ʼoʼoko ho uhne emoo ho yofna
+IAMEzA7WeC4_008_L	IAMEzA7WeC4	62.600	71.140	8.540	0.07413	0.03144	195.1	LEFT	LEFT	1	LEFT	tee maka poa bonʉ no kamcia ʼo ʼoʼoʼko
+IAMEzA7WeC4_009_R	IAMEzA7WeC4	71.140	79.860	8.720	0.02120	0.05744	164.9	RIGHT	RIGHT	1	RIGHT	ʼa tenamia aʼʉmtʉ akokoyu uso
+Nd6CL26NA9w_000_R	Nd6CL26NA9w	15.840	20.120	4.280	0.01350	0.07987	158.4	RIGHT	RIGHT	1	RIGHT	mo naʼno afʼʉehʉ ʼe tʼangoʼu
+Nd6CL26NA9w_001_L	Nd6CL26NA9w	20.120	25.140	5.020	0.09091	0.02240	202.5	LEFT	LEFT	1	LEFT	mo maica ho mito angu smainaʼo
+Nd6CL26NA9w_002_R	Nd6CL26NA9w	25.140	31.260	6.120	0.01669	0.07541	158.4	RIGHT	RIGHT	1	RIGHT	ʼa mio asonʉ maica tee meelʉ tosvonʼa
+Nd6CL26NA9w_003_L	Nd6CL26NA9w	31.260	36.720	5.460	0.05655	0.03332	207.8	LEFT	LEFT	1	LEFT	ʼapanto fatu taʼe teto yusuhngunʼa
+Nd6CL26NA9w_004_R	Nd6CL26NA9w	36.720	39.200	2.480	0.01743	0.06570	173.9	RIGHT	RIGHT	1	RIGHT	mionʼa covhi
+Nd6CL26NA9w_005_L	Nd6CL26NA9w	39.200	43.520	4.320	0.07349	0.02005	205.1	LEFT	LEFT	1	LEFT	ʼa mionʼaʼsio alʉ covhi
+Nd6CL26NA9w_007_L	Nd6CL26NA9w	47.420	51.320	3.900	0.06498	0.02353	228.6	LEFT	LEFT	1	LEFT	taʼu eno pofngua si yungkusu
+Nd6CL26NA9w_008_R	Nd6CL26NA9w	51.320	55.240	3.920	0.01793	0.11548	172.0	RIGHT	RIGHT	1	RIGHT	ʼa tesʼaeno angu ecvʉhʉ si osko hafa
+Nd6CL26NA9w_009_R	Nd6CL26NA9w	55.240	58.080	2.840	0.09146	0.05263	210.5	RIGHT	LEFT	0	RIGHT	ʼua teʼocʼo pasvoʼha
+V3qGLuD2_BM_000_R	V3qGLuD2_BM	14.520	20.340	5.820	0.01468	0.08401	163.3	RIGHT	RIGHT	1	RIGHT	micu alʉ pio ʼo hia manʼi tamo mavʼovʼo no cou
+V3qGLuD2_BM_001_L	V3qGLuD2_BM	20.340	26.240	5.900	0.07579	0.02123	205.1	LEFT	LEFT	1	LEFT	ʼa micu eno maskʉ veia unmut no suezopʉ
+V3qGLuD2_BM_002_R	V3qGLuD2_BM	26.240	30.560	4.320	0.01218	0.08394	164.9	RIGHT	RIGHT	1	RIGHT	ʼiama micu alʉ maica hia manʼi
+V3qGLuD2_BM_003_L	V3qGLuD2_BM	30.560	40.580	10.020	0.10208	0.02975	210.5	LEFT	LEFT	1	LEFT	oʼa ntesʼa anou maica micu ʼenepio no suezopʉ ʼo micu aapayoʼʉ ʼo eʼehe
+V3qGLuD2_BM_004_R	V3qGLuD2_BM	40.580	48.860	8.280	0.02039	0.06697	158.4	RIGHT	RIGHT	1	RIGHT	aʼʉmta aʼhiʼhisa ho ohola oʼte tʉyʉca na iachi eʼe
+V3qGLuD2_BM_005_L	V3qGLuD2_BM	48.860	66.740	17.880	0.06459	0.02499	202.5	LEFT	LEFT	1	LEFT	panto mio eno oʼte aothomʉ mici bitotonʉ ho eiʼeima na ohcula payoʼa ci nia iachi eʼe
+V3qGLuD2_BM_007_L	V3qGLuD2_BM	78.020	87.920	9.900	0.10706	0.02262	192.8	LEFT	LEFT	1	LEFT	aʼvinano monʼa maezo mavʼovʼo ʼo ʼiʼihosa ho iʼola hia meemeesi
+V3qGLuD2_BM_008_R	V3qGLuD2_BM	87.920	97.000	9.080	0.03115	0.08755	144.1	RIGHT	RIGHT	1	RIGHT	ʼa eno eni ʼo koa aʼʉmta atvaʼesa taunonaʼvʉ ta taivang
+3xfeZEFwgNM_001_L	3xfeZEFwgNM	23.060	28.240	5.180	0.07097	0.02722	216.2	LEFT	LEFT	1	LEFT	cuma na tee hioa ci naʼno yueʼoeʼou
+3xfeZEFwgNM_003_R	3xfeZEFwgNM	35.040	40.680	5.640	0.06370	0.04884	197.5	RIGHT	RIGHT	1	RIGHT	teecʼo eno aemʉʼau uhto yoyasva
+3xfeZEFwgNM_004_R	3xfeZEFwgNM	40.680	55.920	15.240	0.01420	0.06716	163.3	RIGHT	RIGHT	1	RIGHT	ʼala auyunʼa uhto atuhcu emoo ho talʉi na tesi eutotaveia to mameoi tenacʼu nʉthʉ ʼomo conoemoo ho uhne kuba
+3xfeZEFwgNM_005_L	3xfeZEFwgNM	59.040	66.980	7.940	0.10209	0.01705	219.2	LEFT	LEFT	1	LEFT	mamicu naʼno botngongʉ ʼe mo cmʉʼho ci ʼoahngʉ
+3xfeZEFwgNM_006_R	3xfeZEFwgNM	69.060	77.900	8.840	0.03551	0.05530	164.9	RIGHT	RIGHT	1	RIGHT	ʼa la eno ananaʼo acʉhʉ yuʼeteuyunu ʼe mo macoconoemoo ho mo mayasvi
+3xfeZEFwgNM_007_L	3xfeZEFwgNM	77.900	82.820	4.920	0.07493	0.03443	222.2	LEFT	LEFT	1	LEFT	tenacʼu mainenu no taʼesi
+3xfeZEFwgNM_008_R	3xfeZEFwgNM	83.780	89.900	6.120	0.02524	0.06485	163.3	RIGHT	RIGHT	1	RIGHT	ʼa tenacʼu eno acʉhʉ uhto kuba ho mayasvi
+3xfeZEFwgNM_009_L	3xfeZEFwgNM	89.900	97.700	7.800	0.09772	0.03551	210.5	LEFT	LEFT	1	LEFT	ʼiyma mo meoino meesi ta cou ho mo mayasvi
+1NUBflKwh5k_001_L	1NUBflKwh5k	18.360	23.960	5.600	0.09807	0.02783	197.5	LEFT	LEFT	1	LEFT	ʼa leaʼu naʼaʼso akeʼi mungai ho miʼo buacou
+1NUBflKwh5k_002_R	1NUBflKwh5k	23.960	28.840	4.880	0.03736	0.08091	152.4	RIGHT	RIGHT	1	RIGHT	zousʼa sia nala maʼcohio suu
+1NUBflKwh5k_003_L	1NUBflKwh5k	28.840	35.140	6.300	0.06439	0.02664	207.8	LEFT	LEFT	1	LEFT	lasi paʼcohivi to akʼi ho baʼiʼu
+1NUBflKwh5k_005_L	1NUBflKwh5k	39.960	50.300	10.340	0.06737	0.02988	188.2	LEFT	LEFT	1	LEFT	ʼa micu nonaʼo atʼingi ʼa iho leaʼucʼo maineʼe
+1NUBflKwh5k_006_R	1NUBflKwh5k	51.160	55.040	3.880	0.01909	0.04403	156.9	RIGHT	RIGHT	1	RIGHT	leako bohngʉ to tposʉ no cou
+1NUBflKwh5k_007_L	1NUBflKwh5k	55.040	58.780	3.740	0.09521	0.02192	192.8	LEFT	LEFT	1	LEFT	ʼa miʼo bohngʉ to tposʉ no cou
+1NUBflKwh5k_008_R	1NUBflKwh5k	59.680	67.100	7.420	0.02611	0.08551	142.9	RIGHT	RIGHT	1	RIGHT	taunonaʼvʉ ho miko meemealʉ buacou ho mikonʼa foinana
+1NUBflKwh5k_009_R	1NUBflKwh5k	69.120	78.620	9.500	0.01896	0.06870	163.3	RIGHT	RIGHT	1	RIGHT	tataʼza honcila acʉhʉ maica ʼe yuʼfafoinana ta cou
+2tb_-U7uZ8M_000_R	2tb_-U7uZ8M	16.340	19.060	2.720	0.01429	0.09645	173.9	RIGHT	RIGHT	1	RIGHT	teko uvo maitanʼe sayungu
+2tb_-U7uZ8M_002_R	2tb_-U7uZ8M	24.320	28.120	3.800	0.02094	0.07104	195.1	RIGHT	LEFT	0	RIGHT	teto eno iepoepohʉ oahtu maitanʼe
+2tb_-U7uZ8M_003_L	2tb_-U7uZ8M	29.600	32.640	3.040	0.10492	0.02048	216.2	LEFT	LEFT	1	LEFT	leako eno meelʉ peiʼi
+2tb_-U7uZ8M_005_R	2tb_-U7uZ8M	43.380	45.720	2.340	0.04929	0.06250	186.0	RIGHT	RIGHT	1	RIGHT	cuma na teko ocea ana
+2tb_-U7uZ8M_006_L	2tb_-U7uZ8M	47.840	54.440	6.600	0.06339	0.04384	219.2	LEFT	LEFT	1	LEFT	ʼa leaʼu kaebʉ bonʉ to efohʉ ho kosʼoza
+2tb_-U7uZ8M_007_R	2tb_-U7uZ8M	55.840	61.640	5.800	0.01939	0.07163	172.0	RIGHT	RIGHT	1	RIGHT	leako smeecʉʼho bonʉ to tape no ʼue
+2tb_-U7uZ8M_008_L	2tb_-U7uZ8M	62.400	66.520	4.120	0.07265	0.04220	219.2	LEFT	LEFT	1	LEFT	oʼa leaʼso angu mayʉmʉ
+2tb_-U7uZ8M_009_R	2tb_-U7uZ8M	67.440	76.360	8.920	0.01741	0.07803	164.9	RIGHT	RIGHT	1	RIGHT	ʼa teno baitonʼa takocu eʉsvʉta aʼo na teko ocea ana
