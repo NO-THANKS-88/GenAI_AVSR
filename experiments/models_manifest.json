@@ -21,6 +21,17 @@
       "sha256": "930713eb7983a8220aae80bbe959c71c70814ce9df2299378f8b552bb7c373c8",
       "git_tag": "exp/v4.1-done",
       "notes": "4000 updates; video_base_shift=+2, video_jitter_max=3, visual_dr=0.8, noise_prob=0.4, spec_aug=0.2 (freq_mask_max=4), audio_gain_db=6.0; valid_best_accuracy=89.325"
+    },
+    {
+      "name": "train_30hal_v4_1_novis_AV_noisy.pt",
+      "exp_id": "train_30hal_v4_1_novis_AV_noisy",
+      "base_model": "train_30hal_AV_noisy.pt",
+      "nas_path": "/nfs/DGX2/Workspace/cyc/models_v4/train_30hal_v4_1_novis_AV_noisy.pt",
+      "symlink_path": "/workspace/models/train_30hal_v4_1_novis_AV_noisy.pt",
+      "size_bytes": 1908056482,
+      "sha256": "21612b2061bf83fe145120cdc88d31ac313b015e95156bdb3162fccee841ff5f",
+      "git_tag": "exp/v4.1-novis-done",
+      "notes": "4000 updates single-factor ablation; video_base_shift=+3, video_jitter_max=0, visual_dr=0.0, noise_prob=0.4, spec_aug=0.2 (freq_mask_max=4), audio_gain_db=6.0; valid_best_accuracy=89.709"
     }
   ]
 }
