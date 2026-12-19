@@ -5,7 +5,11 @@
 *.mp4
 *.tar
 *.jpg
+*.npy
 data/
 checkpoints/
 __pycache__/
 *.log
+!experiments/*/logs/*.log
+*.pyc
+.DS_Store

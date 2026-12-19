@@ -133,3 +133,52 @@ SyncNet 顯示 99% 的 Wav2Lip 影片最佳位移為 −3 或 −2 格：**Wav2L
 - FFHQ 人臉照片：CC BY-NC-SA 4.0（Karras et al., 2019）
 - Wav2Lip（Prajwal et al., 2020）、AV-HuBERT（Shi et al., 2022）、SynthAVSR（Buitrago & Hernando, 2026）
 - Sonic（Ji et al., 2025，CC BY-NC-SA 4.0）、SyncNet（Chung & Zisserman, 2016）
+
+---
+
+## 延伸開發（`avi-dev` 分支）：真實鄒語影片測試、Sim-to-Real 強化（`v4.1`）與訊號分析
+
+本分支保留 `main` 原始基線，於 `experiments/` 目錄補齊真實人類鄒語影音驗證、Sim-to-Real 線上強化微調、單因子消融及對標原論文 Sec 3.4 的訊號層定量分析（變更管理與規格見 `openspec/`）。
+
+### 新增目錄與核心檔案
+
+| 目錄 / 檔案 | 說明 |
+|---|---|
+| `experiments/youtube_eval/` | 原視新聞《文化小辭典》真實鄒語測試集（15 句 / 342 詞，MMS-FA 切分、`formosan-data-core` 正規化、2×2 測試端消融與 SyncNet `-4 / -5` 格偏移實測） |
+| `experiments/klokah_eval/` | 族語 E 樂園 Klokah《生活會話篇》真實雙人對話測試集（24 支篩重疊 ≤ 20% 之 Top-6、句級去重 50 句 / 362 詞、MAR+F0 自動講者配對一致率 96.0%、SyncNet 中位 `0.0` 格） |
+| `experiments/exp_v4/` | Method 4 線上增強訓練（`VisualDomainRandomization` + 時序位移抖動 + 多 SNR 聲學增強）、單因子消融 `v4.1-NoVis`、四大基準評測與 `07_signal_analysis.py`（Sec 3.4 光流／跨延遲／KSG MI） |
+| `experiments/registry.tsv` | 全實驗超參數與四大基準指標總表 |
+| `experiments/models_manifest.json` | NAS 瘦身權重清單與 SHA256 驗證碼 |
+
+### 主力模型與單因子消融權重（NAS + `/workspace/models/`）
+
+- **主力模型**：`train_30hal_v4_1_AV_noisy.pt`（`1,908,047,786 bytes`，SHA256 `930713eb...`，tag `exp/v4.1-done`）
+  - 起點 `train_30hal_AV_noisy.pt`，雙卡 RTX 4090 微調 4,000 步（`valid_best_accuracy = 89.325%`）
+  - 關鍵設定：`video_base_shift=+2, video_jitter_max=3`（修正早期 `v4` 與 `shift_roi.py` 正負號相反的問題，實際覆蓋 `-3.5 ~ +2.5` 格）、`visual_dr_prob=0.8`、`noise_prob=0.4 (SNR -5..10)`、`spec_aug_prob=0.2 (freq_mask_max=4)`
+- **單因子消融模型**：`train_30hal_v4_1_novis_AV_noisy.pt`（`1,908,056,482 bytes`，SHA256 `21612b20...`，tag `exp/v4.1-novis-done`）
+  - 相同 4,000 步與多 SNR 聲學增強，僅關閉視覺 DR 與抖動（`visual_dr_prob=0.0, video_jitter_max=0, video_base_shift=+3`，`valid_best_accuracy = 89.709%`）
+
+### 四大基準封盤對比（`mode=av` WER % ↓，見 `experiments/exp_v4/results/REPORT_final_closure_20261217.md`）
+
+| 測試基準（對齊） | 模型 | Clean | 10 dB | 5 dB | 0 dB | −5 dB |
+|---|---|---:|---:|---:|---:|---:|
+| **Wav2Lip 合成** (`shift=+3`) | `30hal Base` → **`v4.1`** | 36.85 → **32.35** | 42.77 → **37.26** | 47.22 → **40.52** | 51.43 → **45.94** | 62.07 → **53.64** |
+| **Sonic 跨生成器** (`shift=0`) | `30hal Base` → **`v4.1`** | 36.28 → **32.67** | 43.60 → **38.84** | 51.56 → **46.06** | 61.56 → **56.24** | 73.15 → **67.92** |
+| **Klokah 真實對話** (`raw, 0`) | `30hal Base` → **`v4.1`** | 48.34 → **44.48** | **59.94** → 60.22 | 73.76 → **68.23** | 81.22 → **74.59** | 88.95 → **79.56** |
+| **原視真實新聞** (`orig_raw, 0`) | `30hal Base` → **`v4.1`** | 88.30 → **85.09** | 89.77 → **86.84** | 90.64 → **87.72** | 95.91 → **89.77** | 96.78 → **92.11** |
+| *對照消融* | `v4.1-NoVis` (Sonic 0 dB / Klokah Clean) | — | — | — | Sonic **64.78** | Klokah Clean **55.25** |
+
+### 復現與驗證指令
+
+```bash
+# 1. 訓練前門檻檢查（單元測試與 Git 狀態）
+/opt/conda/envs/avhubert/bin/python experiments/exp_v4/scripts/test_aug_pipeline.py
+/opt/conda/envs/avhubert/bin/python scripts/tools/check_preflight.py
+
+# 2. 啟動 v4.1 雙卡訓練（2× RTX 4090）與四大基準評測
+/opt/conda/envs/avhubert/bin/python experiments/exp_v4/scripts/02_train_v4.py
+/opt/conda/envs/avhubert/bin/python experiments/exp_v4/scripts/05_eval_final_suite.py
+
+# 3. Sec 3.4 96×96 ROI 光流與跨延遲訊號分析
+/opt/conda/envs/avhubert/bin/python experiments/exp_v4/scripts/07_signal_analysis.py
+```

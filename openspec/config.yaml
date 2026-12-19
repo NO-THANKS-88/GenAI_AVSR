@@ -1,0 +1,43 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Project: Tsou Audio-Visual Speech Recognition (AV-HuBERT, Fairseq) under GenAI_AVSR.
+  Developer: avi (mainline branch: `avi-dev`; upstream teammate `cyc` stays untouched on `main`).
+  Single Source of Truth: `scripts/avhubert/{__init__.py,utils.py,hubert_dataset.py,hubert_pretraining.py}` and `experiments/{youtube_eval,klokah_eval,exp_v4}/` are symlinked back to `/workspace/SynthAVSR/avhubert/` and `/workspace/{youtube_eval,klokah_eval,exp_v4}/`.
+
+  Critical Conventions & Hardware Constraints:
+  1. Temporal Shift Sign Contract (CRITICAL):
+     - `utils.shift_video_frames(frames, +k)` DELAYS video by `k` frames (repeats `frames[0]` at start, `out[t] = frames[clip(t - k)]`).
+     - This is OPPOSITE to `scripts/avhubert/shift_roi.py`, where `k < 0` delays video (`shift_video_frames(f, +k) == shift_roi.py(k=-k)`).
+     - Wav2Lip ROI leads audio by ~2.5 frames, so `+k` (`+2` / `+3`) delays video to align/sweep across real A/V timing.
+  2. Evaluation & Scoring Contract:
+     - Always score both reference and hypothesis symmetrically with `formosan_core.post_tn(..., "tsu")` (Python 3.11: `/opt/conda/bin/python` with `PYTHONPATH=/workspace/formosan-data-core/src`).
+     - Use `beam=20`, `seed=42`. Real-AV benchmarks (Klokah, YouTube News) MUST evaluate with `video_base_shift=0`; Wav2Lip synthetic test MUST use `video_base_shift=+3`.
+  3. Storage & Memory Constraints:
+     - `/workspace` and `/root` share a 24 GB Ceph RBD (`/dev/rbd1`): NEVER save raw checkpoints, large media, or `.npy` caches under `/workspace` or `/root`.
+     - `/dev/shm` is 64 MB: DDP MUST use `NCCL_SHM_DISABLE=1`, `NCCL_IB_DISABLE=1`, `dataset.num_workers=0`, and `AVHUBERT_THREADED_LOADER=4`.
+     - Raw checkpoints & `.npy` caches go strictly under `/tmp/exp_v4/` (3.4 TB overlay) and are removed after stripping/archiving.
+     - Stripped inference checkpoints go on NAS `/nfs/DGX2/Workspace/cyc/models_v4/` (or `/nfs/DGX2/Workspace/avi/`) and are symlinked into `/workspace/models/`, retaining `optimizer_history` (without `last_optimizer_state`) and resetting augmentation/noise flags to `0 / None`.
+  4. Git & ML Experiment Gate:
+     - Never commit directly to `main`. Every experiment runs on an `exp/<id>` branch backed by an OpenSpec change in `openspec/changes/` and passes `scripts/tools/check_preflight.py --require-exp-branch --change <change>` before training starts.
+     - After evaluation, record results in `experiments/registry.tsv` and checkpoint hashes in `experiments/models_manifest.json`, then archive via `openspec archive`.
+
+rules:
+  proposal:
+    - State the explicit hypothesis, baseline model/SHA, expected temporal shift range, and acceptance criteria across all 3 benchmarks (Klokah, YouTube News, Wav2Lip).
+    - Explicitly state what is out of scope and verify Ceph / NAS / `/tmp` storage impact.
+  design:
+    - Explicitly document the sign of any `video_base_shift`, `video_jitter_max`, and evaluation `shift` in terms of actual A/V frame offset vs `shift_roi.py`.
+    - Confirm all `SynthAVSR/avhubert` changes remain 100% opt-in (defaulting to `0 / 0.0`).
+  tasks:
+    - Include unit tests (`test_aug_pipeline.py`), `scripts/tools/check_preflight.py`, clean git commit & tag (`exp/<id>-start`), training, stripping/eval/scoring, `registry.tsv` & `models_manifest.json` updates, `openspec archive`, and `/tmp` cleanup.
+
+operations:
+  apply:
+    guidance:
+      - Run `scripts/tools/check_preflight.py --require-exp-branch --change <change>` before launching any multi-hour training job.
+      - Include git commit SHA in evaluation scripts/reports.
+  archive:
+    guidance:
+      - Only archive after `experiments/registry.tsv` and `experiments/models_manifest.json` are updated with final metrics and stripped `.pt` SHA256.
